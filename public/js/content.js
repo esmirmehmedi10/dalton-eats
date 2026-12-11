@@ -9,23 +9,40 @@ window.DALTON = {
   SITE: {
     name: "Dalton Eat's",
     placeholder: false,
-    phone: "",                                   // e.g. "+352 12 34 56 78": leave empty to hide the call button
-    phoneHref: "",                               // digits only, e.g. "+35212345678"
     email: "",                                   // leave empty to hide
-    address: ["53 Rue de la Libération", "L-4210 Esch-sur-Alzette"],
-    mapQuery: "53 Rue de la Libération, 4210 Esch-sur-Alzette, Luxembourg",
-    orderUrl: "https://www.ubereats.com/lu/store/dalton-eats-esch/2JWbXZLCVKCnZjtfXvHTeg",
     timezone: "Europe/Luxembourg",
-    // 0 = Sunday ... 6 = Saturday. Use closed:true for a day off.
-    hours: {
-      1: { open: "11:00", close: "23:15" },
-      2: { open: "11:00", close: "23:15" },
-      3: { open: "11:00", close: "23:15" },
-      4: { open: "11:00", close: "23:15" },
-      5: { open: "11:00", close: "23:15" },
-      6: { open: "11:00", close: "23:15" },
-      0: { open: "11:00", close: "23:15" }
-    }
+    // Where to order online (shown on every Order button)
+    orders: [
+      { label: "Uber Eats", branch: "Esch-sur-Alzette", url: "https://www.ubereats.com/lu/store/dalton-eats-esch/2JWbXZLCVKCnZjtfXvHTeg" },
+      { label: "Wolt", branch: ["Luxembourg City", "Luxembourg-Ville", "Luxemburg-Stadt"], url: "https://wolt.com/en/lux/luxembourg/restaurant/dalton-eats" }
+    ],
+    // The restaurants. hours: 0 = Sunday ... 6 = Saturday, each a list of [open, close] slots, or closed:true
+    locations: [
+      {
+        id: "esch",
+        name: ["Esch-sur-Alzette", "Esch-sur-Alzette", "Esch-sur-Alzette"],
+        address: ["53 Rue de la Libération", "L-4210 Esch-sur-Alzette"],
+        city: "Esch-sur-Alzette", postalCode: "L-4210", street: "53 Rue de la Libération",
+        mapQuery: "53 Rue de la Libération, 4210 Esch-sur-Alzette, Luxembourg",
+        phone: "", phoneHref: "",
+        hours: {
+          1: [["11:00", "23:15"]], 2: [["11:00", "23:15"]], 3: [["11:00", "23:15"]], 4: [["11:00", "23:15"]],
+          5: [["11:00", "23:15"]], 6: [["11:00", "23:15"]], 0: [["11:00", "23:15"]]
+        }
+      },
+      {
+        id: "city",
+        name: ["Luxembourg City", "Luxembourg-Ville", "Luxemburg-Stadt"],
+        address: ["22 Rue des Bains", "L-1212 Luxembourg"],
+        city: "Luxembourg", postalCode: "L-1212", street: "22 Rue des Bains",
+        mapQuery: "22 Rue des Bains, 1212 Luxembourg",
+        phone: "+352 27 67 36 69", phoneHref: "+35227673669",
+        hours: {
+          1: [["08:00", "22:45"]], 2: [["08:00", "22:45"]], 3: [["08:00", "22:45"]], 4: [["08:00", "22:45"]],
+          5: [["08:00", "14:00"], ["15:00", "23:45"]], 6: [["11:30", "23:45"]], 0: [["16:30", "22:45"]]
+        }
+      }
+    ]
   },
 
   /* Photos. menu: list of item ids that have a file img/menu/<id>.webp
@@ -132,7 +149,7 @@ window.DALTON = {
     hero_lead:   ["Smash burgers, Philly's, crispy rice bowls and sharing boxes, served in Esch-sur-Alzette.",
                   "Smash burgers, Philly's, riz crousty et box à partager, servis à Esch-sur-Alzette.",
                   "Smash Burger, Philly's, knuspriger Reis und Sharing-Boxen in Esch-sur-Alzette."],
-    cta_order:   ["Order on Uber Eats", "Commander sur Uber Eats", "Bei Uber Eats bestellen"],
+    cta_order:   ["Order online", "Commander en ligne", "Online bestellen"],
     cta_menu:    ["See the menu", "Voir la carte", "Zur Speisekarte"],
 
     m1: ["100% Halal", "100 % Halal", "100 % Halal"],
@@ -178,7 +195,6 @@ window.DALTON = {
     visit_eyebrow: ["Visit us", "Venez nous voir", "Besuchen Sie uns"],
     visit_title:   ["Saddle up and come on over", "En selle, venez nous voir", "Aufsatteln und vorbeikommen"],
     hours_title:   ["Opening hours", "Horaires d'ouverture", "Öffnungszeiten"],
-    addr_title:    ["Find us", "Adresse", "Adresse"],
     contact_title: ["Say howdy", "Contact", "Kontakt"],
     closed_day:    ["Closed", "Fermé", "Geschlossen"],
     open_now:      ["Open now, until {t}", "Ouvert, jusqu'à {t}", "Jetzt geöffnet, bis {t}"],
@@ -186,7 +202,9 @@ window.DALTON = {
     btn_call:      ["Call us", "Appeler", "Anrufen"],
     btn_dir:       ["Get directions", "Itinéraire", "Route planen"],
     btn_mail:      ["Email us", "Écrire", "E-Mail senden"],
-    btn_order:     ["Order on Uber Eats", "Commander sur Uber Eats", "Bei Uber Eats bestellen"],
+    order_on:      ["Order on {s}", "Commander sur {s}", "Bei {s} bestellen"],
+    btn_map:       ["Show on map", "Voir sur la carte", "Auf der Karte zeigen"],
+    addr_title:    ["Find us", "Nous trouver", "So finden Sie uns"],
     footer_rights: ["All rights reserved.", "Tous droits réservés.", "Alle Rechte vorbehalten."],
     footer_top:    ["Back to top", "Haut de page", "Nach oben"]
   }

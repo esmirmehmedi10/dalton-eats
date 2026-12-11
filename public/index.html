@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261211e">
+<link rel="stylesheet" href="css/style.css?v=20261211f">
 </head>
 <body>
 
@@ -53,7 +53,7 @@
       <button type="button" data-lang="fr" aria-pressed="false">FR</button>
       <button type="button" data-lang="de" aria-pressed="false">DE</button>
     </div>
-    <a class="btn small order-link" href="#" target="_blank" rel="noopener" data-i18n="nav_order">Order</a>
+    <a class="btn small" href="#order" data-i18n="nav_order">Order</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n-label="nav_toggle" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -104,7 +104,7 @@
       <h1><span data-i18n="hero_t1">Big flavours.</span> <em data-i18n="hero_t2">Wild attitude.</em></h1>
       <p class="lead" data-i18n="hero_lead"></p>
       <div class="cta">
-        <a class="btn primary order-link" href="#" target="_blank" rel="noopener" data-i18n="cta_order">Order on Uber Eats</a>
+        <a class="btn primary" href="#order" data-i18n="cta_order">Order online</a>
         <a class="btn ghost" href="#menu" data-i18n="cta_menu">See the menu</a>
       </div>
     </div>
@@ -148,9 +148,9 @@
     <div class="tabs-wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
     <div class="panels" id="panels"></div>
     <p class="menu-note" data-i18n="menu_note"></p>
-    <div class="order-band">
+    <div class="order-band" id="order">
       <div><strong data-i18n="menu_more">Full menu and delivery</strong></div>
-      <a class="btn primary order-link" href="#" target="_blank" rel="noopener" data-i18n="btn_order">Order on Uber Eats</a>
+      <div class="order-buttons" id="order-buttons"></div>
     </div>
   </div>
 </section>
@@ -177,19 +177,13 @@
       <div class="cards">
         <div class="card reveal">
           <h3 data-i18n="hours_title">Opening hours</h3>
+          <div class="loc-tabs" id="loc-tabs" role="tablist"></div>
           <div class="status" id="status"></div>
           <ul class="hours" id="hours"></ul>
         </div>
         <div class="card reveal">
           <h3 data-i18n="addr_title">Find us</h3>
-          <p class="line"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="addr"></span></p>
-          <div id="contact-extra"></div>
-          <div class="actions">
-            <a class="btn small primary order-link" href="#" target="_blank" rel="noopener" data-i18n="btn_order">Order on Uber Eats</a>
-            <a class="btn small ghost-light" id="btn-dir" href="#" target="_blank" rel="noopener" data-i18n="btn_dir">Get directions</a>
-            <a class="btn small ghost-light" id="btn-call" href="#" hidden data-i18n="btn_call">Call us</a>
-            <a class="btn small ghost-light" id="btn-mail" href="#" hidden data-i18n="btn_mail">Email us</a>
-          </div>
+          <div class="locations" id="locations"></div>
         </div>
       </div>
       <div class="map reveal">
@@ -211,7 +205,7 @@
 
 <dialog id="lightbox"><img alt=""></dialog>
 
-<script src="js/content.js?v=20261211e"></script>
-<script src="js/app.js?v=20261211e"></script>
+<script src="js/content.js?v=20261211f"></script>
+<script src="js/app.js?v=20261211f"></script>
 </body>
 </html>

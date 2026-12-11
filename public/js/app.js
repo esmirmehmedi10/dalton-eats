@@ -200,70 +200,112 @@
   }
   function toMin(s) { var a = s.split(":"); return parseInt(a[0], 10) * 60 + parseInt(a[1], 10); }
 
+  var LOCS = S.locations, loc = 0;
+  function L(v) { return Array.isArray(v) ? v[LANGS.indexOf(lang)] : v; }
+  function activeSlot(h, min) {
+    for (var i = 0; h && !h.closed && i < h.length; i++) if (min >= toMin(h[i][0]) && min < toMin(h[i][1])) return h[i];
+    return null;
+  }
+  function fmtSlots(h) { return !h || h.closed ? t("closed_day") : h.map(function (s) { return s[0] + " – " + s[1]; }).join(", "); }
+
   function buildHours() {
     var ul = $("#hours"); ul.textContent = "";
-    var today = nowInZone().day;
+    var today = nowInZone().day, hours = LOCS[loc].hours;
     [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
-      var h = S.hours[d];
       var li = el("li", d === today ? "today" : "");
       li.appendChild(el("span", "day", dayName(d)));
-      li.appendChild(el("span", "time", h.closed ? t("closed_day") : h.open + " – " + h.close));
+      li.appendChild(el("span", "time", fmtSlots(hours[d])));
       ul.appendChild(li);
     });
     updateStatus();
   }
   function updateStatus() {
-    var n = nowInZone(), h = S.hours[n.day];
-    var open = h && !h.closed && n.min >= toMin(h.open) && n.min < toMin(h.close);
+    var n = nowInZone(), slot = activeSlot(LOCS[loc].hours[n.day], n.min);
     var box = $("#status");
-    box.className = "status " + (open ? "is-open" : "is-closed");
+    box.className = "status " + (slot ? "is-open" : "is-closed");
     box.textContent = "";
     box.appendChild(el("i", "dot"));
-    box.appendChild(document.createTextNode(open ? t("open_now").replace("{t}", h.close) : t("closed_now")));
+    box.appendChild(document.createTextNode(slot ? t("open_now").replace("{t}", slot[1]) : t("closed_now")));
+  }
+
+  function mapUrl(q) { return "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=16&output=embed"; }
+  function setLoc(i) {
+    loc = i;
+    $$(".loc-tab").forEach(function (b, k) { b.classList.toggle("active", k === i); b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    $$(".location").forEach(function (b, k) { b.classList.toggle("active", k === i); });
+    var src = mapUrl(LOCS[i].mapQuery);
+    if ($("#map").getAttribute("src") !== src) $("#map").src = src;
+    buildHours();
+  }
+
+  function orderButtons(host) {
+    host.textContent = "";
+    S.orders.forEach(function (o, i) {
+      var a = el("a", "btn " + (i === 0 ? "primary" : "primary alt"));
+      a.href = o.url; a.target = "_blank"; a.rel = "noopener";
+      a.appendChild(document.createTextNode(t("order_on").replace("{s}", o.label)));
+      a.appendChild(el("small", "", L(o.branch)));
+      host.appendChild(a);
+    });
   }
 
   function buildContact() {
-    var addr = $("#addr"); addr.textContent = "";
-    S.address.forEach(function (line, i) {
-      if (i) addr.appendChild(document.createElement("br"));
-      addr.appendChild(document.createTextNode(line));
+    var tabs = $("#loc-tabs"); tabs.textContent = "";
+    var host = $("#locations"); host.textContent = "";
+    LOCS.forEach(function (l, i) {
+      var tb = el("button", "loc-tab", L(l.name)); tb.type = "button"; tb.setAttribute("role", "tab");
+      tb.addEventListener("click", function () { setLoc(i); });
+      tabs.appendChild(tb);
+
+      var box = el("div", "location");
+      box.appendChild(el("h4", "loc-name", L(l.name)));
+      var p = el("p", "line"); p.appendChild(icon("i-pin"));
+      var sp = el("span"); l.address.forEach(function (line, k) { if (k) sp.appendChild(document.createElement("br")); sp.appendChild(document.createTextNode(line)); });
+      p.appendChild(sp); box.appendChild(p);
+      if (l.phone) {
+        var ph = el("p", "line"); ph.appendChild(icon("i-phone"));
+        var pa = el("a", "", l.phone); pa.href = "tel:" + l.phoneHref; ph.appendChild(pa); box.appendChild(ph);
+      }
+      var act = el("div", "actions");
+      var d = el("a", "btn small ghost-light", t("btn_dir")); d.target = "_blank"; d.rel = "noopener";
+      d.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l.mapQuery); act.appendChild(d);
+      if (l.phone) { var c = el("a", "btn small ghost-light", t("btn_call")); c.href = "tel:" + l.phoneHref; act.appendChild(c); }
+      var m = el("button", "btn small ghost-light", t("btn_map")); m.type = "button"; m.addEventListener("click", function () { setLoc(i); $("#map").scrollIntoView({ behavior: "smooth", block: "center" }); });
+      act.appendChild(m);
+      box.appendChild(act);
+      host.appendChild(box);
     });
-    var extra = $("#contact-extra");
-    if (S.phone) {
-      var p = el("p", "line"); p.appendChild(icon("i-phone"));
-      var a = el("a", "", S.phone); a.href = "tel:" + S.phoneHref; p.appendChild(a); extra.appendChild(p);
-      var c = $("#btn-call"); c.hidden = false; c.href = "tel:" + S.phoneHref;
-    }
     if (S.email) {
-      var m = el("p", "line"); m.appendChild(icon("i-mail"));
-      var ma = el("a", "", S.email); ma.href = "mailto:" + S.email; m.appendChild(ma); extra.appendChild(m);
-      var b = $("#btn-mail"); b.hidden = false; b.href = "mailto:" + S.email;
+      var e = el("p", "line"); e.appendChild(icon("i-mail"));
+      var ea = el("a", "", S.email); ea.href = "mailto:" + S.email; e.appendChild(ea); host.appendChild(e);
     }
-    var q = encodeURIComponent(S.mapQuery);
-    $("#btn-dir").href = "https://www.google.com/maps/search/?api=1&query=" + q;
-    $("#map").src = "https://maps.google.com/maps?q=" + q + "&z=16&output=embed";
-    $$(".order-link").forEach(function (a) { a.href = S.orderUrl; });
+    orderButtons($("#order-buttons"));
+    setLoc(loc);
   }
 
   function jsonLd() {
     if (S.placeholder) return;
-    var data = {
-      "@context": "https://schema.org", "@type": "Restaurant", name: S.name,
-      servesCuisine: ["Burgers", "American", "Tex-Mex"], priceRange: "€€",
-      url: location.origin,
-      address: { "@type": "PostalAddress", streetAddress: S.address[0], addressLocality: "Esch-sur-Alzette", postalCode: "L-4210", addressCountry: "LU" },
-      openingHoursSpecification: Object.keys(S.hours).filter(function (d) { return !S.hours[d].closed; }).map(function (d) {
-        return { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d], opens: S.hours[d].open, closes: S.hours[d].close };
-      })
-    };
-    if (S.phone) data.telephone = S.phone;
-    if (S.email) data.email = S.email;
-    var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(data);
+    var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var graph = LOCS.map(function (l) {
+      var spec = [];
+      Object.keys(l.hours).forEach(function (d) {
+        (l.hours[d].closed ? [] : l.hours[d]).forEach(function (s) { spec.push({ "@type": "OpeningHoursSpecification", dayOfWeek: days[d], opens: s[0], closes: s[1] }); });
+      });
+      var o = {
+        "@type": "Restaurant", name: S.name + " " + l.city, servesCuisine: ["Burgers", "American", "Tex-Mex"], priceRange: "€€",
+        address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.city, postalCode: l.postalCode, addressCountry: "LU" },
+        openingHoursSpecification: spec
+      };
+      if (l.phone) o.telephone = l.phone;
+      return o;
+    });
+    var s = document.createElement("script"); s.type = "application/ld+json";
+    s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
     document.head.appendChild(s);
   }
 
   /* ---------- language ---------- */
-  function render() { applyStatic(); buildMarquee(); buildMenu(); buildHours(); }
+  function render() { applyStatic(); buildMarquee(); buildMenu(); buildContact(); }
   function setLang(l) { lang = l; store("dalton-lang", l); render(); }
   function detectLang() {
     var saved = store("dalton-lang");
@@ -300,7 +342,7 @@
 
   function init() {
     lang = detectLang();
-    buildGallery(); buildContact(); initTabs(); initLightbox(); initHeader();
+    buildGallery(); initTabs(); initLightbox(); initHeader();
     $("#year").textContent = new Date().getFullYear();
     render(); initReveal(); jsonLd();
     setInterval(updateStatus, 60000);
