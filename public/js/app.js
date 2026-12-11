@@ -374,11 +374,26 @@
     });
   }
 
+  /* in-page links without leaving "#something" in the address bar */
+  function initAnchors() {
+    $$('a[href^="#"]').forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      if (!id || id === "order") return;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+        else { var t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        var nav = $(".site-header"); if (nav) nav.classList.remove("nav-open");
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+      });
+    });
+  }
+
   function init() {
     lang = detectLang();
     buildGallery(); initTabs(); initLightbox(); initHeader();
     $("#year").textContent = new Date().getFullYear();
-    render(); initReveal(); jsonLd(); initJump();
+    render(); initReveal(); jsonLd(); initJump(); initAnchors();
     setInterval(updateStatus, 60000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
