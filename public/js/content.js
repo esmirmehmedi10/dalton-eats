@@ -45,7 +45,7 @@ window.DALTON = {
     ]
   },
 
-  /* Photos. menu: list of item ids that have a file img/menu/<id>.webp
+  /* Photos. menu: list of item ids that have a file img/menu/<id>.jpg
      gallery: number of files img/gallery/1.jpg ... N.jpg (0 hides the gallery section) */
   PHOTOS: {
     menu: ["avrelle", "box-du-peuple", "box-premium", "cheesecake", "cheetos", "chicin", "chicin-philly", "chicin-supreme", "chicin-supreme-philly", "chicken-donuts", "coca-cola", "coca-cola-cherry", "coca-cola-zero", "cristaline", "dalton-philly", "daltons", "donuts", "fanta-exotic", "fanta-orange", "fanta-strawberry-kiwi", "jack", "joe", "original-philly", "original-rice", "salad-season", "shake-bueno", "shake-speculoos", "smash-creamy", "smash-kids", "smokey", "spicy-rice", "sprite", "sweet-rice", "tarte", "tenders-4", "tray-beef", "tray-chicken", "tray-veggie", "tropico", "veggie", "veggie-philly", "william", "winter-smash"],

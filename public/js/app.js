@@ -69,7 +69,7 @@
     if (PH.menu.indexOf(it.id) > -1) {
       var wrap = el("div", "dish-photo-wrap");
       var img = el("img", "dish-photo");
-      img.alt = it.n; img.loading = "lazy"; img.src = "img/menu/" + it.id + ".webp";
+      img.alt = it.n; img.loading = "lazy"; img.src = "img/menu/" + it.id + ".jpg";
       img.onerror = function () { wrap.remove(); li.classList.remove("has-photo"); };
       wrap.appendChild(img);
       li.classList.add("has-photo"); li.appendChild(wrap);
@@ -115,7 +115,7 @@
           var li = el("li", "drink");
           if (PH.menu.indexOf(d[0]) > -1) {
             var im = el("img", "drink-photo");
-            im.alt = d[1]; im.loading = "lazy"; im.src = "img/menu/" + d[0] + ".webp";
+            im.alt = d[1]; im.loading = "lazy"; im.src = "img/menu/" + d[0] + ".jpg";
             im.onerror = function () { im.remove(); };
             li.appendChild(im);
           }
