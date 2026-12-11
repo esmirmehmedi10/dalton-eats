@@ -13,10 +13,12 @@ window.DALTON = {
     timezone: "Europe/Luxembourg",
     // Where to order online (shown on every Order button)
     orders: [
-      { label: "Uber Eats", branch: "Esch-sur-Alzette", url: "https://www.ubereats.com/lu/store/dalton-eats-esch/2JWbXZLCVKCnZjtfXvHTeg" },
-      { label: "Wolt", branch: "Esch-sur-Alzette", url: "https://wolt.com/en/lux/luxembourg-south/restaurant/chez-dalton-esch" },
-      { label: "Uber Eats", branch: ["Luxembourg City", "Luxembourg-Ville", "Luxemburg-Stadt"], url: "https://www.ubereats.com/lu/store/dalton-eats-luxembourg-ville/1QiX9DnJUSaaJmtiKTm2HQ" },
-      { label: "Wolt", branch: ["Luxembourg City", "Luxembourg-Ville", "Luxemburg-Stadt"], url: "https://wolt.com/en/lux/luxembourg/restaurant/dalton-eats" }
+      { label: "Wolt", cls: "wolt", links: [
+        { loc: "esch", url: "https://wolt.com/en/lux/luxembourg-south/restaurant/chez-dalton-esch" },
+        { loc: "city", url: "https://wolt.com/en/lux/luxembourg/restaurant/dalton-eats" } ] },
+      { label: "Uber Eats", cls: "uber", links: [
+        { loc: "esch", url: "https://www.ubereats.com/lu/store/dalton-eats-esch/2JWbXZLCVKCnZjtfXvHTeg" },
+        { loc: "city", url: "https://www.ubereats.com/lu/store/dalton-eats-luxembourg-ville/1QiX9DnJUSaaJmtiKTm2HQ" } ] }
     ],
     // The restaurants. hours: 0 = Sunday ... 6 = Saturday, each a list of [open, close] slots, or closed:true
     locations: [
@@ -34,7 +36,7 @@ window.DALTON = {
       },
       {
         id: "city",
-        name: ["Luxembourg City", "Luxembourg-Ville", "Luxemburg-Stadt"],
+        name: ["Luxembourg-Ville", "Luxembourg-Ville", "Luxemburg-Stadt"],
         address: ["22 Rue des Bains", "L-1212 Luxembourg"],
         city: "Luxembourg", postalCode: "L-1212", street: "22 Rue des Bains",
         mapQuery: "22 Rue des Bains, 1212 Luxembourg",
@@ -293,7 +295,7 @@ window.DALTON = {
     btn_call:      ["Call us", "Appeler", "Anrufen"],
     btn_dir:       ["Get directions", "Itinéraire", "Route planen"],
     btn_mail:      ["Email us", "Écrire", "E-Mail senden"],
-    order_on:      ["Order on {s}", "Commander sur {s}", "Bei {s} bestellen"],
+    order_on:      ["Order online", "Commander en ligne", "Online bestellen"],
     btn_map:       ["Show on map", "Voir sur la carte", "Auf der Karte zeigen"],
     addr_title:    ["Find us", "Nous trouver", "So finden Sie uns"],
     footer_rights: ["All rights reserved.", "Tous droits réservés.", "Alle Rechte vorbehalten."],

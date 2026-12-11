@@ -255,12 +255,20 @@
 
   function orderButtons(host) {
     host.textContent = "";
-    S.orders.forEach(function (o, i) {
-      var a = el("a", "btn " + (i === 0 ? "primary" : "primary alt"));
-      a.href = o.url; a.target = "_blank"; a.rel = "noopener";
-      a.appendChild(document.createTextNode(t("order_on").replace("{s}", o.label)));
-      a.appendChild(el("small", "", L(o.branch)));
-      host.appendChild(a);
+    S.orders.forEach(function (o) {
+      var card = el("div", "order-card " + o.cls);
+      var br = el("span", "order-brand");
+      if (o.cls === "uber") { br.appendChild(document.createTextNode("Uber ")); br.appendChild(el("b", "", "Eats")); } else br.textContent = o.label;
+      card.appendChild(br);
+      var row = el("div", "order-links");
+      o.links.forEach(function (lk) {
+        var l = LOCS.filter(function (x) { return x.id === lk.loc; })[0];
+        var a = el("a", "order-pill", L(l.name));
+        a.href = lk.url; a.target = "_blank"; a.rel = "noopener";
+        row.appendChild(a);
+      });
+      card.appendChild(row);
+      host.appendChild(card);
     });
   }
 

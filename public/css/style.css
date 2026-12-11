@@ -172,7 +172,7 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .chips li b { font-weight: 400; color: var(--pink-d); margin-left: .6rem; }
 .chips li { font-family: var(--f-display); font-size: 1.25rem; text-transform: uppercase; letter-spacing: .03em; padding: .6rem 1.2rem; border: 2px solid var(--choc); border-radius: 999px; background: var(--card); box-shadow: 3px 3px 0 var(--pink); }
 .menu-note { text-align: center; margin-top: 2.2rem; font-size: .92rem; color: rgba(56, 23, 18, .65); }
-.order-band { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.6rem; border-radius: 22px; background: var(--choc); color: var(--cream); box-shadow: 6px 6px 0 var(--pink); }
+.order-band { margin-top: 1.8rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.2rem; padding: 1.6rem 1.4rem 1.8rem; border-radius: 22px; background: var(--choc); color: var(--cream); box-shadow: 6px 6px 0 var(--pink); }
 .order-band strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.5rem, 4.5vw, 2rem); letter-spacing: .02em; }
 @media (max-width: 520px) { .order-band .btn { width: 100%; } }
 
@@ -253,14 +253,21 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .location.active { border-color: var(--pink); background: rgba(207, 49, 136, .05); }
 .loc-name { margin: 0 0 .6rem; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; font-size: 1.25rem; color: var(--choc); }
 .location .actions { margin-top: .9rem; }
-.order-buttons { display: flex; flex-wrap: wrap; gap: .8rem; }
-.order-buttons .btn { flex-direction: column; gap: 0; line-height: 1.15; padding-top: .7rem; padding-bottom: .7rem; }
-.order-buttons .btn small { font-size: .72rem; font-weight: 500; letter-spacing: .04em; text-transform: none; opacity: .85; }
-.btn.alt { background: var(--cream); color: var(--choc); }
-@media (max-width: 520px) { .order-buttons { width: 100%; } .order-buttons .btn { flex: 1 1 100%; } }
 
 /* menu branch switch */
 .menu-switch { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin: 0 0 1.4rem; }
 .menu-switch-label { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-d, var(--pink)); }
 .menu-switch-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .menu-switch .loc-tab { font-size: .92rem; padding: .6rem 1rem; }
+
+/* order cards: one per delivery platform */
+.order-buttons { display: grid; grid-template-columns: 1fr; gap: 1rem; width: 100%; max-width: 640px; }
+@media (min-width: 560px) { .order-buttons { grid-template-columns: 1fr 1fr; } }
+.order-card { display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 1.1rem 1rem 1.2rem; border-radius: 18px; background: var(--cream); color: var(--choc); }
+.order-brand { font-family: var(--f-body); font-weight: 800; font-size: 1.9rem; line-height: 1; letter-spacing: -.02em; }
+.order-card.wolt { background: #009de0; color: #fff; }
+.order-card.uber { background: #0b0b0b; color: #fff; }
+.order-card.uber .order-brand b { color: #06c167; font-weight: 800; }
+.order-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.order-pill { display: inline-block; font-weight: 700; font-size: .85rem; padding: .5rem .95rem; border-radius: 999px; text-decoration: none; background: rgba(255, 255, 255, .95); color: #0b0b0b; transition: transform .15s; }
+.order-pill:hover { transform: translateY(-2px); }
