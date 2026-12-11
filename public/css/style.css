@@ -155,6 +155,9 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .dish-body { padding: 1.15rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
 .dish-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .9rem; }
 .dish-name { font-family: var(--f-display); font-weight: 400; font-size: 1.45rem; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+.dish-prices { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; flex: none; }
+.dish-price.menu { background: transparent; color: var(--pink-d); box-shadow: inset 0 0 0 2px var(--pink); font-size: .95rem; padding: .12rem .65rem .16rem; }
+.panel-note { text-align: center; font-size: .9rem; color: rgba(56, 23, 18, .7); margin: -.2rem 0 1.2rem; }
 .dish-price { font-family: var(--f-display); font-size: 1.1rem; letter-spacing: .03em; background: var(--pink); color: var(--cream); padding: .22rem .75rem .26rem; border-radius: 999px; white-space: nowrap; flex: none; }
 .dish-desc { font-size: .95rem; line-height: 1.55; color: rgba(56, 23, 18, .78); }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .2rem; }
@@ -164,6 +167,7 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .drinks { text-align: center; padding: 1rem 0; }
 .drinks-note { color: rgba(56, 23, 18, .75); margin-bottom: 1.3rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+.chips li b { font-weight: 400; color: var(--pink-d); margin-left: .6rem; }
 .chips li { font-family: var(--f-display); font-size: 1.25rem; text-transform: uppercase; letter-spacing: .03em; padding: .6rem 1.2rem; border: 2px solid var(--choc); border-radius: 999px; background: var(--card); box-shadow: 3px 3px 0 var(--pink); }
 .menu-note { text-align: center; margin-top: 2.2rem; font-size: .92rem; color: rgba(56, 23, 18, .65); }
 .order-band { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.6rem; border-radius: 22px; background: var(--choc); color: var(--cream); box-shadow: 6px 6px 0 var(--pink); }

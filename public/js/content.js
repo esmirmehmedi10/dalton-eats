@@ -32,7 +32,9 @@ window.DALTON = {
      gallery: number of files img/gallery/1.jpg ... N.jpg (0 hides the gallery section) */
   PHOTOS: { menu: [], gallery: 0 },
 
-  /* Menu. id = photo file name, n = name, p = price (EUR), d = [en, fr, de] or omitted, t = tags (fav, hot) */
+  /* Menu. id = photo file name, n = name, p = price (EUR), pm = price as a "menu" (with fries and a drink),
+     d = [en, fr, de] description (optional), t = tags (fav, hot).
+     Source: Uber Eats Esch prices where available, otherwise the Dalton Eat's listing on Wolt. */
   MENU: [
     { c: "rice", items: [
       { id: "sweet-rice", n: "Sweet Rice", p: 12, t: [], d: [
@@ -53,33 +55,62 @@ window.DALTON = {
         "One beef burger and one chicken burger on potato buns, 2 tenders or 3 wings, a drink of your choice, fries and 2 sauces. Made to share.",
         "Un burger bœuf et un burger poulet (buns pomme de terre), 2 tenders ou 3 wings, une boisson au choix, des frites et 2 sauces. À partager.",
         "Ein Rindfleisch- und ein Hähnchenburger (Kartoffelbrötchen), 2 Tenders oder 3 Wings, ein Getränk nach Wahl, Pommes und 2 Saucen. Zum Teilen."] },
-      { id: "box-premium", n: "Box Premium", p: 16, t: [], d: [
+      { id: "box-premium", n: "Box Premium", p: 16, t: ["fav"], d: [
         "Golden, crispy fries and 2 sauces of your choice. A generous box, perfect to share.",
         "Frites dorées et croustillantes et 2 sauces au choix. Une box généreuse, idéale à partager.",
         "Goldene, knusprige Pommes und 2 Saucen nach Wahl. Eine großzügige Box, ideal zum Teilen."] }
     ]},
-    { c: "burgers", items: [
-      { id: "smash-burger", n: "Smash Burger", p: 7, t: [] },
-      { id: "daltons-menu", n: "The Dalton's Menu", p: 14.8, t: [] },
-      { id: "smokey-menu", n: "The Smokey Menu", p: 14, t: [] },
-      { id: "william-menu", n: "William Menu", p: 15, t: [] },
-      { id: "joe", n: "Joe", p: 10, t: [] }
+    { c: "burgers", note: "menu_hint", items: [
+      { id: "daltons", n: "The Dalton's", p: 9, pm: 14.8, t: ["fav"] },
+      { id: "smokey", n: "Smokey", p: 9, pm: 14, t: [] },
+      { id: "chicin", n: "Chic'in", p: 9, pm: 15, t: [] },
+      { id: "chicin-supreme", n: "Chic'in Suprême", p: 9.5, pm: 15, t: [] },
+      { id: "veggie", n: "Veggie", p: 9.9, pm: 15, t: [] },
+      { id: "cheetos", n: "Cheetos Flaming Hot", p: 9.9, pm: 13.8, t: ["hot"] },
+      { id: "smash-creamy", n: "Smash Very Creamy", p: 10.5, pm: 15, t: [] },
+      { id: "winter-smash", n: "Winter Smash Burger", p: 10.5, pm: 15, t: [] },
+      { id: "smash-burger", n: "Smash Burger", p: 7, t: [] }
     ]},
-    { c: "philly", items: [
-      { id: "original-philly", n: "The Original Philly's", p: 12.9, t: ["fav"], d: [
+    { c: "philly", note: "menu_hint", items: [
+      { id: "original-philly", n: "The Original Philly's", p: 12.9, pm: 17, t: [], d: [
         "Long potato bun, sliced beef, cooked onion, caramelised bell pepper, mature cheddar, lettuce and Philadelphia cream cheese.",
         "Pain long pomme de terre, bœuf émincé, oignon cuit, poivron caramélisé, cheddar affiné, salade et Philadelphia.",
         "Langes Kartoffelbrötchen, Rindfleisch in Streifen, gegarte Zwiebeln, karamellisierte Paprika, gereifter Cheddar, Salat und Philadelphia."] },
-      { id: "chicin-philly", n: "The Chic'in Philly's", p: 15.8, t: [] },
-      { id: "dalton-philly", n: "The Dalton Philly's", p: 16.8, t: [] }
+      { id: "dalton-philly", n: "The Dalton Philly's", p: 13, pm: 16.8, t: [] },
+      { id: "chicin-philly", n: "The Chic'in Philly's", p: 13, pm: 15.8, t: [] },
+      { id: "chicin-supreme-philly", n: "The Chic'in Supreme", p: 13, pm: 17, t: [] },
+      { id: "veggie-philly", n: "Veggie Philly's", p: 13, t: [] }
     ]},
-    { c: "more", items: [
-      { id: "tacos-tenders", n: "Tacos Tenders", p: 9, t: [] },
+    { c: "saveurs", items: [
+      { id: "joe", n: "Joe", p: 10, t: [] },
+      { id: "jack", n: "Jack", p: 10, t: [] },
+      { id: "william", n: "William", p: 10, pm: 15, t: [] },
+      { id: "avrelle", n: "Avrelle", p: 10, t: [] }
+    ]},
+    { c: "trays", items: [
       { id: "tray-beef", n: "Tray Beef", p: 16.9, t: [] },
-      { id: "tenders-4", n: "4 Tenders", p: 6.9, t: [] },
-      { id: "frite-cheddar-bacon", n: "Frite Cheddar Bacon", p: 5.9, t: [] }
+      { id: "tray-chicken", n: "Tray Chicken", p: 17.9, t: [] },
+      { id: "tray-veggie", n: "Tray Veggie", p: 17.9, t: [] }
     ]},
-    { c: "drinks", drinks: ["Cristaline", "Coca-Cola", "Coca-Cola Zero", "Coca-Cola Cherry", "Fanta Orange"] }
+    { c: "snacks", items: [
+      { id: "tacos-tenders", n: "Tacos Tenders", p: 9, t: [] },
+      { id: "tenders-4", n: "4 Tenders", p: 6.9, t: ["fav"] },
+      { id: "chicken-donuts", n: "4 Chicken Donuts", p: 6.9, t: [] },
+      { id: "frite-cheddar-bacon", n: "Frite Cheddar Bacon", p: 5.9, t: [] },
+      { id: "salad-season", n: "Salad Season", p: 12.9, t: [] },
+      { id: "smash-kids", n: "Smash Burger Kids", p: 6, t: [] }
+    ]},
+    { c: "sweet", items: [
+      { id: "tarte", n: "Tarte", p: 4, t: [] },
+      { id: "donuts", n: "Donuts", p: 3, t: [] },
+      { id: "cheesecake", n: "Cheesecake", p: 4, t: [] },
+      { id: "shake-bueno", n: "Milkshake Bueno", p: 7.9, t: [] },
+      { id: "shake-speculoos", n: "Milkshake Speculoos", p: 7.9, t: [] }
+    ]},
+    { c: "drinks", drinks: [
+      ["Cristaline", 2], ["Coca-Cola", 3], ["Coca-Cola Zero", 3], ["Coca-Cola Cherry", 3],
+      ["Fanta Orange", 3], ["Fanta Exotic", 3], ["Fanta Strawberry & Kiwi", 3], ["Sprite", 3], ["Tropico", 3]
+    ]}
   ],
 
   I18N: {
@@ -126,9 +157,13 @@ window.DALTON = {
     cat_boxes:    ["Boxes", "Box", "Boxen"],
     cat_burgers:  ["Burgers", "Burgers", "Burger"],
     cat_philly:   ["Philly's", "Philly's", "Philly's"],
-    cat_more:     ["Tacos & snacks", "Tacos & snacks", "Tacos & Snacks"],
+    cat_saveurs:  ["Les Saveurs Dalton", "Les Saveurs Dalton", "Les Saveurs Dalton"],
+    cat_trays:    ["Trays", "Plateaux", "Trays"],
+    cat_snacks:   ["Snacks & kids", "Snacks & enfants", "Snacks & Kinder"],
+    cat_sweet:    ["Desserts & shakes", "Desserts & milkshakes", "Desserts & Shakes"],
+    menu_hint:    ["Menu = with fries and a drink.", "Menu = avec frites et boisson.", "Menü = mit Pommes und Getränk."],
+    menu_word:    ["Menu", "Menu", "Menü"],
     cat_drinks:   ["Drinks", "Boissons", "Getränke"],
-    drinks_note:  ["Soft drinks and water. Ask our team for today's selection.", "Sodas et eau. Demandez la sélection du jour à notre équipe.", "Softdrinks und Wasser. Fragen Sie unser Team nach der Tagesauswahl."],
     tag_hot:      ["Spicy", "Épicé", "Scharf"],
     tag_fav:      ["Fan favourite", "Coup de cœur", "Beliebt"],
 

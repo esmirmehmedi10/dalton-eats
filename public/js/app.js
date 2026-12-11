@@ -74,7 +74,10 @@
     var body = el("div", "dish-body");
     var row = el("div", "dish-row");
     row.appendChild(el("h3", "dish-name", it.n));
-    row.appendChild(el("span", "dish-price", money(it.p)));
+    var prices = el("div", "dish-prices");
+    prices.appendChild(el("span", "dish-price", money(it.p)));
+    if (it.pm) prices.appendChild(el("span", "dish-price menu", t("menu_word") + " " + money(it.pm)));
+    row.appendChild(prices);
     body.appendChild(row);
     if (it.d) body.appendChild(el("p", "dish-desc", it.d[LANGS.indexOf(lang)]));
     if (it.t && it.t.length) {
@@ -105,12 +108,16 @@
       p.setAttribute("aria-labelledby", "tab-" + cat.c);
       if (cat.drinks) {
         var wrap = el("div", "drinks");
-        wrap.appendChild(el("p", "drinks-note", t("drinks_note")));
         var ul = el("ul", "chips");
-        cat.drinks.forEach(function (d) { ul.appendChild(el("li", "", d)); });
+        cat.drinks.forEach(function (d) {
+          var li = el("li", "", d[0]);
+          li.appendChild(el("b", "", money(d[1])));
+          ul.appendChild(li);
+        });
         wrap.appendChild(ul);
         p.appendChild(wrap);
       } else {
+        if (cat.note) p.appendChild(el("p", "panel-note", t(cat.note)));
         var list = el("ul", "dishes");
         cat.items.forEach(function (it) { list.appendChild(dishCard(it)); });
         p.appendChild(list);
