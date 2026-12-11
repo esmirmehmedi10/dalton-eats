@@ -363,11 +363,22 @@
     items.forEach(function (i) { io.observe(i); });
   }
 
+  function initJump() {
+    $$('a[href="#order"]').forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var t = $("#order"); if (!t || !t.scrollIntoView) return;
+        e.preventDefault();
+        t.scrollIntoView({ behavior: "smooth", block: "center" });
+        var nav = $(".site-header"); if (nav) nav.classList.remove("nav-open");
+      });
+    });
+  }
+
   function init() {
     lang = detectLang();
     buildGallery(); initTabs(); initLightbox(); initHeader();
     $("#year").textContent = new Date().getFullYear();
-    render(); initReveal(); jsonLd();
+    render(); initReveal(); jsonLd(); initJump();
     setInterval(updateStatus, 60000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

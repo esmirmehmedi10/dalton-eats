@@ -279,5 +279,12 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .order-card.wolt .order-pill { background: #fff; color: #0b6f86; }
 
 /* anchor jumps: leave room for the sticky header and the sticky menu tabs */
-#order { scroll-margin-top: 170px; }
 #visit, #menu { scroll-margin-top: 56px; }
+
+/* order cards: sticker style like the rest of the site */
+.order-card { border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--pink); padding: 1.3rem 1rem 1.4rem; }
+.order-card.uber { background: #fff; }
+.order-card.uber .order-logo { height: 40px; }
+.order-card.uber .order-pill { background: #06c167; color: #052e18; }
+.order-card.wolt .order-pill { background: #fff; color: #00718c; }
+.order-card .order-pill { box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
