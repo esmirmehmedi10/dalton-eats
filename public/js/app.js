@@ -66,13 +66,13 @@
   /* ---------- menu ---------- */
   function dishCard(it) {
     var li = el("li", "dish");
-    var src = PH.menu.indexOf(it.id) > -1 ? "img/menu/" + it.id + ".jpg" : (D.REMOTE_PHOTOS || {})[it.id];
-    if (src) {
+    if (PH.menu.indexOf(it.id) > -1) {
+      var wrap = el("div", "dish-photo-wrap");
       var img = el("img", "dish-photo");
-      img.alt = it.n; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
-      img.onerror = function () { img.remove(); li.classList.remove("has-photo"); };
-      img.src = src;
-      li.classList.add("has-photo"); li.appendChild(img);
+      img.alt = it.n; img.loading = "lazy"; img.src = "img/menu/" + it.id + ".webp";
+      img.onerror = function () { wrap.remove(); li.classList.remove("has-photo"); };
+      wrap.appendChild(img);
+      li.classList.add("has-photo"); li.appendChild(wrap);
     }
     var body = el("div", "dish-body");
     var row = el("div", "dish-row");
@@ -110,14 +110,19 @@
       p.setAttribute("role", "tabpanel");
       p.setAttribute("aria-labelledby", "tab-" + cat.c);
       if (cat.drinks) {
-        var wrap = el("div", "drinks");
-        var ul = el("ul", "chips");
+        var wrap = el("ul", "drinks");
         cat.drinks.forEach(function (d) {
-          var li = el("li", "", d[0]);
-          li.appendChild(el("b", "", money(d[1])));
-          ul.appendChild(li);
+          var li = el("li", "drink");
+          if (PH.menu.indexOf(d[0]) > -1) {
+            var im = el("img", "drink-photo");
+            im.alt = d[1]; im.loading = "lazy"; im.src = "img/menu/" + d[0] + ".webp";
+            im.onerror = function () { im.remove(); };
+            li.appendChild(im);
+          }
+          li.appendChild(el("span", "drink-name", d[1]));
+          li.appendChild(el("span", "drink-price", money(d[2])));
+          wrap.appendChild(li);
         });
-        wrap.appendChild(ul);
         p.appendChild(wrap);
       } else {
         if (cat.note) p.appendChild(el("p", "panel-note", t(cat.note)));

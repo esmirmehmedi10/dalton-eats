@@ -28,10 +28,10 @@ window.DALTON = {
     }
   },
 
-  /* Photos. menu: list of item ids that have a file img/menu/<id>.jpg
+  /* Photos. menu: list of item ids that have a file img/menu/<id>.webp
      gallery: number of files img/gallery/1.jpg ... N.jpg (0 hides the gallery section) */
   PHOTOS: {
-    menu: ["sweet-rice", "spicy-rice", "original-rice", "box-du-peuple", "box-premium", "daltons", "smokey", "chicin", "chicin-supreme", "veggie", "cheetos", "smash-creamy", "winter-smash", "original-philly", "dalton-philly", "chicin-philly", "chicin-supreme-philly", "veggie-philly", "joe", "jack", "william", "avrelle", "tray-beef", "tray-chicken", "tray-veggie", "salad-season", "tenders-4", "chicken-donuts", "smash-kids", "tarte", "donuts", "cheesecake", "shake-bueno", "shake-speculoos"],
+    menu: ["avrelle", "box-du-peuple", "box-premium", "cheesecake", "cheetos", "chicin", "chicin-philly", "chicin-supreme", "chicin-supreme-philly", "chicken-donuts", "coca-cola", "coca-cola-cherry", "coca-cola-zero", "cristaline", "dalton-philly", "daltons", "donuts", "fanta-exotic", "fanta-orange", "fanta-strawberry-kiwi", "jack", "joe", "original-philly", "original-rice", "salad-season", "shake-bueno", "shake-speculoos", "smash-creamy", "smash-kids", "smokey", "spicy-rice", "sprite", "sweet-rice", "tarte", "tenders-4", "tray-beef", "tray-chicken", "tray-veggie", "tropico", "veggie", "veggie-philly", "william", "winter-smash"],
     gallery: 0
   },
 
@@ -111,8 +111,9 @@ window.DALTON = {
       { id: "shake-speculoos", n: "Milkshake Speculoos", p: 7.9, t: [] }
     ]},
     { c: "drinks", drinks: [
-      ["Cristaline", 2], ["Coca-Cola", 3], ["Coca-Cola Zero", 3], ["Coca-Cola Cherry", 3],
-      ["Fanta Orange", 3], ["Fanta Exotic", 3], ["Fanta Strawberry & Kiwi", 3], ["Sprite", 3], ["Tropico", 3]
+      ["cristaline", "Cristaline", 2], ["coca-cola", "Coca-Cola", 3], ["coca-cola-zero", "Coca-Cola Zero", 3],
+      ["coca-cola-cherry", "Coca-Cola Cherry", 3], ["fanta-orange", "Fanta Orange", 3], ["fanta-exotic", "Fanta Exotic", 3],
+      ["fanta-strawberry-kiwi", "Fanta Strawberry & Kiwi", 3], ["sprite", "Sprite", 3], ["tropico", "Tropico", 3]
     ]}
   ],
 
