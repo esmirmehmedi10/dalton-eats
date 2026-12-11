@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dalton Eat's | Western-style kitchen in Esch-sur-Alzette</title>
+<title>Dalton Eat's | Cuisine western halal à Esch-sur-Alzette</title>
 <meta name="claude:search" content="Website for Dalton Eat's, a halal western-themed burger restaurant in Esch-sur-Alzette. A dark chocolate, pink and cream page with a sunset desert hero, the restaurant logo, a tabbed menu with prices for rice bowls, boxes, burgers and Philly's, opening hours with live open status and a map. Switch between English, French and German.">
 <meta name="description" content="Dalton Eat's in Esch-sur-Alzette: halal smash burgers, Philly's, crousty rice and sharing boxes. Menu, opening hours and directions.">
 <meta name="theme-color" content="#1a0b09">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dalton Eat's | Western-style kitchen in Esch-sur-Alzette">
+<meta property="og:title" content="Dalton Eat's | Cuisine western halal à Esch-sur-Alzette">
 <meta property="og:description" content="Halal smash burgers, Philly's, crousty rice and sharing boxes.">
 <meta property="og:image" content="https://dalton-eats.pages.dev/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261211w">
+<link rel="stylesheet" href="css/style.css?v=20261211x">
 </head>
 <body>
 
@@ -40,14 +40,14 @@
 <!-- ============ HEADER ============ -->
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="#top" aria-label="Dalton Eat's">
+    <a class="brand" href="/" aria-label="Dalton Eat's">
       <img src="img/logo.svg" alt="Dalton Eat's" width="52" height="52">
     </a>
     <nav class="nav" id="nav">
-      <a href="#menu" data-i18n="nav_menu">Menu</a>
+      <a href="/menu" data-i18n="nav_menu">Menu</a>
       <a href="#gallery" id="nav-gallery" data-i18n="nav_gallery" hidden>Gallery</a>
-      <a href="#points" data-i18n="nav_points">My points</a>
-      <a href="#visit" data-i18n="nav_visit">Visit us</a>
+      <a href="/points" data-i18n="nav_points">My points</a>
+      <a href="/visit" data-i18n="nav_visit">Visit us</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -101,7 +101,7 @@
       <p class="lead" data-i18n="hero_lead"></p>
       <div class="cta">
         <a class="btn primary" href="#order" data-i18n="cta_order">Order online</a>
-        <a class="btn ghost" href="#menu" data-i18n="cta_menu">See the menu</a>
+        <a class="btn ghost" href="/menu" data-i18n="cta_menu">See the menu</a>
       </div>
     </div>
   </div>
@@ -131,20 +131,6 @@
         <div><h3 data-i18n="f3t">Made to share</h3><p data-i18n="f3d"></p></div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- ============ MENU ============ -->
-<section class="menu section saw saw-choc" id="menu">
-  <div class="container">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="menu_eyebrow">The menu</p>
-      <h2 data-i18n="menu_title">Grub worth riding for</h2>
-    </div>
-    <div class="menu-switch" id="menu-switch"></div>
-    <div class="tabs-wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
-    <div class="panels" id="panels"></div>
-    <p class="menu-note" data-i18n="menu_note"></p>
     <div class="order-band" id="order">
       <div><strong data-i18n="menu_more">Hungry? Order online</strong></div>
       <div class="order-buttons" id="order-buttons"></div>
@@ -152,74 +138,6 @@
   </div>
 </section>
 
-<!-- ============ GALLERY (shown only when photos are added) ============ -->
-<section class="gallery section saw saw-cream" id="gallery" hidden>
-  <div class="container">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="gal_eyebrow">Gallery</p>
-      <h2 data-i18n="gal_title">A taste of the ranch</h2>
-    </div>
-    <div class="grid" id="gallery-grid"></div>
-  </div>
-</section>
-
-<!-- ============ MY POINTS ============ -->
-<section class="points section saw saw-cream" id="points">
-  <div class="container">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="pts_eyebrow">Loyalty club</p>
-      <h2 data-i18n="pts_title">My points</h2>
-      <p class="lead" data-i18n="pts_lead"></p>
-    </div>
-    <div class="points-box reveal">
-      <form id="pts-form" novalidate>
-        <label for="pts-number" data-i18n="pts_phone">Your phone number</label>
-        <div class="phone-row">
-          <select id="pts-cc" aria-label="Country code">
-            <option value="+352">🇱🇺 +352</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option>
-            <option value="+49">🇩🇪 +49</option><option value="+351">🇵🇹 +351</option><option value="+34">🇪🇸 +34</option>
-            <option value="+39">🇮🇹 +39</option><option value="+31">🇳🇱 +31</option><option value="+44">🇬🇧 +44</option>
-          </select>
-          <input id="pts-number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="621 123 456" maxlength="20">
-        </div>
-        <button class="btn primary" type="submit" id="pts-btn" data-i18n="pts_btn">Show my points</button>
-      </form>
-      <div class="pts-result" id="pts-result" role="status" aria-live="polite" hidden></div>
-      <p class="pts-privacy" data-i18n="pts_privacy"></p>
-    </div>
-    <div class="rewards reveal">
-      <h3 data-i18n="pts_rewards">Rewards</h3>
-      <ul id="rewards-list"></ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ VISIT ============ -->
-<section class="visit section saw saw-deep" id="visit">
-  <div class="container">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="visit_eyebrow">Visit us</p>
-      <h2 data-i18n="visit_title">Saddle up and come on over</h2>
-    </div>
-    <div class="visit-grid">
-      <div class="cards">
-        <div class="card reveal">
-          <h3 data-i18n="hours_title">Opening hours</h3>
-          <div class="loc-tabs" id="loc-tabs" role="tablist"></div>
-          <div class="status" id="status"></div>
-          <ul class="hours" id="hours"></ul>
-        </div>
-        <div class="card reveal">
-          <h3 data-i18n="addr_title">Find us</h3>
-          <div class="locations" id="locations"></div>
-        </div>
-      </div>
-      <div class="map reveal">
-        <iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -233,7 +151,7 @@
 
 <dialog id="lightbox"><img alt=""></dialog>
 
-<script src="js/content.js?v=20261211w"></script>
-<script src="js/app.js?v=20261211w"></script>
+<script src="js/content.js?v=20261211x"></script>
+<script src="js/app.js?v=20261211x"></script>
 </body>
 </html>

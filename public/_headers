@@ -22,3 +22,12 @@
 /staff.html
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
+
+/menu
+  Cache-Control: no-cache
+
+/points
+  Cache-Control: no-cache
+
+/visit
+  Cache-Control: no-cache

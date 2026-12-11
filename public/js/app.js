@@ -48,12 +48,14 @@
       de: "Dalton Eat's in Esch-sur-Alzette: Halal Smash Burger, Philly's, Crousty Reis und Sharing-Boxen. Karte, Öffnungszeiten und Anfahrt."
     };
     var m = $('meta[name="description"]'); if (m) m.setAttribute("content", desc[lang]);
-    document.title = "Dalton Eat's | " + t("hero_kicker");
+    var pg = document.body.getAttribute("data-page");
+    var tk = { menu: "nav_menu", points: "nav_points", visit: "nav_visit" }[pg];
+    document.title = tk ? t(tk) + " | Dalton Eat's" : "Dalton Eat's | " + t("hero_kicker");
   }
 
   /* ---------- marquee ---------- */
   function buildMarquee() {
-    var track = $(".marquee-track");
+    var track = $(".marquee-track"); if (!track) return;
     track.textContent = "";
     for (var copy = 0; copy < 2; copy++) {
       var group = el("div", "marquee-group");
@@ -95,7 +97,7 @@
     return li;
   }
   function buildMenu() {
-    var tabs = $("#tabs"), panels = $("#panels");
+    var tabs = $("#tabs"), panels = $("#panels"); if (!tabs || !panels) return;
     tabs.textContent = ""; panels.textContent = "";
     if (!curMenu().some(function (c) { return c.c === activeCat; })) activeCat = curMenu()[0].c;
     var sw = $("#menu-switch"); sw.textContent = "";
@@ -161,7 +163,7 @@
     $$(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + c); });
   }
   function initTabs() {
-    var tabs = $("#tabs");
+    var tabs = $("#tabs"); if (!tabs) return;
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest(".tab"); if (b) selectCat(b.dataset.cat);
     });
@@ -177,7 +179,7 @@
 
   /* ---------- gallery (only with photos) ---------- */
   function buildGallery() {
-    if (!PH.gallery) return;
+    if (!PH.gallery || !$("#gallery")) return;
     var grid = $("#gallery-grid");
     $("#gallery").hidden = false; $("#nav-gallery").hidden = false;
     var visit = $("#visit"); visit.classList.remove("saw-cream"); visit.classList.add("saw-deep");
@@ -195,7 +197,7 @@
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
   function initLightbox() {
-    var dlg = $("#lightbox");
+    var dlg = $("#lightbox"); if (!dlg) return;
     dlg.addEventListener("click", function () { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); });
   }
 
@@ -224,7 +226,7 @@
   function fmtSlots(h) { return !h || h.closed ? t("closed_day") : h.map(function (s) { return s[0] + "–" + s[1]; }).join(", "); }
 
   function buildHours() {
-    var ul = $("#hours"); ul.textContent = "";
+    var ul = $("#hours"); if (!ul) return; ul.textContent = "";
     var today = nowInZone().day, hours = LOCS[loc].hours;
     [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
       var li = el("li", d === today ? "today" : "");
@@ -236,7 +238,7 @@
   }
   function updateStatus() {
     var n = nowInZone(), slot = activeSlot(LOCS[loc].hours[n.day], n.min);
-    var box = $("#status");
+    var box = $("#status"); if (!box) return;
     box.className = "status " + (slot ? "is-open" : "is-closed");
     box.textContent = "";
     box.appendChild(el("i", "dot"));
@@ -254,6 +256,7 @@
   }
 
   function orderButtons(host) {
+    if (!host) return;
     host.textContent = "";
     S.orders.forEach(function (o) {
       var card = el("div", "order-card " + o.cls);
@@ -273,7 +276,7 @@
   }
 
   function buildContact() {
-    var tabs = $("#loc-tabs"); tabs.textContent = "";
+    var tabs = $("#loc-tabs"); if (!tabs) return; tabs.textContent = "";
     var host = $("#locations"); host.textContent = "";
     LOCS.forEach(function (l, i) {
       var tb = el("button", "loc-tab", L(l.name)); tb.type = "button"; tb.setAttribute("role", "tab");
@@ -302,12 +305,11 @@
       var e = el("p", "line"); e.appendChild(icon("i-mail"));
       var ea = el("a", "", S.email); ea.href = "mailto:" + S.email; e.appendChild(ea); host.appendChild(e);
     }
-    orderButtons($("#order-buttons"));
     setLoc(loc);
   }
 
   function jsonLd() {
-    if (S.placeholder) return;
+    if (S.placeholder || !$("#locations")) return;
     var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     var graph = LOCS.map(function (l) {
       var spec = [];
@@ -328,7 +330,7 @@
   }
 
   /* ---------- language ---------- */
-  function render() { applyStatic(); buildMarquee(); buildMenu(); buildContact(); buildRewards(); if (lastPts) showPts(lastPts); }
+  function render() { applyStatic(); buildMarquee(); buildMenu(); orderButtons($("#order-buttons")); buildContact(); buildRewards(); if (lastPts) showPts(lastPts); }
   function setLang(l) { lang = l; store("dalton-lang", l); render(); }
   function detectLang() {
     var saved = store("dalton-lang");

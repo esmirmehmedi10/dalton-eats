@@ -319,3 +319,7 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .rewards li.got { border-color: var(--pink); background: rgba(207, 49, 136, .18); }
 
 .pts-demo{display:inline-block;margin:0 0 .6rem;padding:.25rem .7rem;border-radius:99px;background:var(--choc);color:var(--cream);font-size:.78rem;font-weight:700}
+
+/* separate pages: room under the fixed header, current page in the nav */
+body.sub main > section:first-child { padding-top: clamp(7rem, 16vw, 9rem); }
+.nav a[aria-current="page"] { border-color: var(--pink); }
