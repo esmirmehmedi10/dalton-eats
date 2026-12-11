@@ -328,7 +328,7 @@
   }
 
   /* ---------- language ---------- */
-  function render() { applyStatic(); buildMarquee(); buildMenu(); buildContact(); }
+  function render() { applyStatic(); buildMarquee(); buildMenu(); buildContact(); buildRewards(); if (lastPts) showPts(lastPts); }
   function setLang(l) { lang = l; store("dalton-lang", l); render(); }
   function detectLang() {
     var saved = store("dalton-lang");
@@ -374,6 +374,66 @@
     });
   }
 
+
+  /* ---------- my points ---------- */
+  var lastPts = null;
+  function fmt(str, o) { return str.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+  function buildRewards() {
+    var ul = $("#rewards-list"); if (!ul) return; ul.textContent = "";
+    var have = lastPts && lastPts.found ? lastPts.points : -1;
+    (S.rewards || []).forEach(function (r) {
+      var li = el("li", have >= r.pts ? "got" : "");
+      li.appendChild(el("b", "", r.pts + " " + t("pts_unit")));
+      li.appendChild(el("span", "", L(r.t).replace(/^./, function (c) { return c.toUpperCase(); })));
+      ul.appendChild(li);
+    });
+  }
+  function normalizePhone(cc, raw) {
+    raw = String(raw || "").trim();
+    var digits = raw.replace(/\D/g, "");
+    if (raw.charAt(0) === "+") return "+" + digits;
+    if (digits.indexOf("00") === 0) return "+" + digits.slice(2);
+    return cc + digits.replace(/^0+/, "");
+  }
+  function showPts(data, err) {
+    var box = $("#pts-result"); box.hidden = false; box.textContent = ""; box.className = "pts-result";
+    if (err) { box.classList.add("error"); box.textContent = t(err); return; }
+    if (!data.found) { box.classList.add("error"); box.textContent = t("pts_notfound"); return; }
+    box.appendChild(el("div", "pts-hello", fmt(t("pts_welcome"), { n: data.name })));
+    var c = el("div", "pts-count");
+    if (data.points === 1) c.textContent = t("pts_have1");
+    else { c.appendChild(el("b", "", String(data.points))); c.appendChild(document.createTextNode(" " + t("pts_unit"))); }
+    box.appendChild(c);
+    var rewards = (S.rewards || []).slice().sort(function (a, b) { return a.pts - b.pts; });
+    var next = rewards.filter(function (r) { return r.pts > data.points; })[0];
+    var can = rewards.filter(function (r) { return r.pts <= data.points; }).pop();
+    var top = rewards.length ? rewards[rewards.length - 1].pts : 0;
+    if (top) {
+      var bar = el("div", "pts-bar"); var fill = el("i"); fill.style.width = Math.min(100, Math.round(data.points / top * 100)) + "%"; bar.appendChild(fill); box.appendChild(bar);
+    }
+    if (can) box.appendChild(el("p", "pts-hint", fmt(t("pts_can"), { r: L(can.t) })));
+    if (next) box.appendChild(el("p", "pts-hint", fmt(t("pts_next"), { d: next.pts - data.points, r: L(next.t) })));
+  }
+  function initPoints() {
+    var form = $("#pts-form"); if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var phone = normalizePhone($("#pts-cc").value, $("#pts-number").value);
+      if (!/^\+\d{8,15}$/.test(phone)) { lastPts = null; showPts(null, "pts_badphone"); buildRewards(); return; }
+      var btn = $("#pts-btn"); btn.disabled = true;
+      fetch("/api/points", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ phone: phone }) })
+        .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); })
+        .then(function (x) {
+          btn.disabled = false;
+          if (x.s === 429) { showPts(null, "pts_toomany"); return; }
+          if (x.s !== 200) { showPts(null, x.s === 400 ? "pts_badphone" : "pts_error"); return; }
+          lastPts = x.d; showPts(x.d); buildRewards();
+        })
+        .catch(function () { btn.disabled = false; showPts(null, "pts_error"); });
+    });
+    $("#pts-number").addEventListener("input", function () { var r = $("#pts-result"); if (r) r.hidden = true; });
+  }
+
   /* in-page links without leaving "#something" in the address bar */
   function initAnchors() {
     $$('a[href^="#"]').forEach(function (a) {
@@ -393,7 +453,7 @@
     lang = detectLang();
     buildGallery(); initTabs(); initLightbox(); initHeader();
     $("#year").textContent = new Date().getFullYear();
-    render(); initReveal(); jsonLd(); initJump(); initAnchors();
+    render(); initReveal(); jsonLd(); initJump(); initAnchors(); initPoints();
     setInterval(updateStatus, 60000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

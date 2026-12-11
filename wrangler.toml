@@ -1,0 +1,8 @@
+name = "dalton-eats"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dalton-eats-db"
+database_id = "08af2b70-b01b-4b02-958e-8b7742a0123b"

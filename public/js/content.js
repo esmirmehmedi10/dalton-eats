@@ -11,6 +11,12 @@ window.DALTON = {
     placeholder: false,
     email: "",                                   // leave empty to hide
     timezone: "Europe/Luxembourg",
+    // Loyalty programme: 1 point per EUR spent (set in functions/_shared.js). Rewards shown on the page:
+    rewards: [
+      { pts: 50,  t: ["a free drink", "une boisson offerte", "ein Gratisgetränk"] },
+      { pts: 100, t: ["a free burger", "un burger offert", "einen Gratis-Burger"] },
+      { pts: 200, t: ["a free full menu", "un menu complet offert", "ein komplettes Menü gratis"] }
+    ],
     // Where to order online (shown on every Order button)
     orders: [
       { label: "Wolt", cls: "wolt", links: [
@@ -239,6 +245,26 @@ window.DALTON = {
     nav_menu:    ["Menu", "La carte", "Speisekarte"],
     nav_gallery: ["Gallery", "Galerie", "Galerie"],
     nav_visit:   ["Visit us", "Venez nous voir", "Besuchen Sie uns"],
+    nav_points:  ["My points", "Mes points", "Meine Punkte"],
+    pts_eyebrow: ["Loyalty club", "Club fidélité", "Treueclub"],
+    pts_title:   ["My points", "Mes points", "Meine Punkte"],
+    pts_lead:    ["Earn 1 point for every €1 you spend at the restaurant and swap your points for free food. Enter your phone number to see your points.",
+                  "Gagnez 1 point pour chaque 1 € dépensé au restaurant et échangez vos points contre de la nourriture. Entrez votre numéro de téléphone pour voir vos points.",
+                  "Sammeln Sie 1 Punkt pro 1 € Umsatz im Restaurant und tauschen Sie Ihre Punkte gegen Essen. Geben Sie Ihre Telefonnummer ein, um Ihre Punkte zu sehen."],
+    pts_phone:   ["Your phone number", "Votre numéro de téléphone", "Ihre Telefonnummer"],
+    pts_btn:     ["Show my points", "Voir mes points", "Meine Punkte anzeigen"],
+    pts_welcome: ["Welcome {n}!", "Bienvenue {n} !", "Willkommen {n}!"],
+    pts_have:    ["You have {p} points", "Vous avez {p} points", "Sie haben {p} Punkte"],
+    pts_have1:   ["You have 1 point", "Vous avez 1 point", "Sie haben 1 Punkt"],
+    pts_next:    ["{d} more points for {r}", "Encore {d} points pour {r}", "Noch {d} Punkte für {r}"],
+    pts_can:     ["You can claim {r}. Just ask our team!", "Vous pouvez obtenir {r}. Demandez à notre équipe !", "Sie können {r} einlösen. Fragen Sie einfach unser Team!"],
+    pts_notfound:["We can't find this number. Ask our team at the counter to join, it's free!", "Nous ne trouvons pas ce numéro. Demandez à notre équipe au comptoir de vous inscrire, c'est gratuit !", "Diese Nummer ist nicht registriert. Fragen Sie unser Team an der Theke, die Anmeldung ist kostenlos!"],
+    pts_badphone:["Please enter a valid phone number.", "Veuillez saisir un numéro de téléphone valide.", "Bitte geben Sie eine gültige Telefonnummer ein."],
+    pts_error:   ["Something went wrong. Please try again.", "Une erreur est survenue. Veuillez réessayer.", "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."],
+    pts_toomany: ["Too many tries. Please wait a few minutes.", "Trop d'essais. Patientez quelques minutes.", "Zu viele Versuche. Bitte warten Sie einige Minuten."],
+    pts_rewards: ["Rewards", "Récompenses", "Prämien"],
+    pts_unit:    ["points", "points", "Punkte"],
+    pts_privacy: ["Your number is only used for the loyalty programme.", "Votre numéro n'est utilisé que pour le programme de fidélité.", "Ihre Nummer wird nur für das Treueprogramm verwendet."],
     nav_order:   ["Order", "Commander", "Bestellen"],
     nav_toggle:  ["Open menu", "Ouvrir le menu", "Menü öffnen"],
 

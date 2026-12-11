@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff · Dalton Eat's points</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="css/style.css?v=20261211t">
+<style>
+  body { background: var(--deep); padding: 1.2rem 1rem 4rem; }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  header.s { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.2rem; }
+  header.s img { width: 52px; height: 52px; }
+  header.s h1 { margin: 0; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.6rem; }
+  header.s .sp { flex: 1; }
+  .panel2 { background: var(--paper); color: var(--choc); border: 2px solid var(--cream); border-radius: 20px; box-shadow: 5px 5px 0 var(--pink); padding: 1.2rem; margin-bottom: 1.2rem; }
+  .panel2 h2 { margin: 0 0 .8rem; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.3rem; }
+  .panel2 input, .panel2 select { font: inherit; font-size: 1.1rem; padding: .75rem; border-radius: 12px; border: 2px solid var(--choc); background: #fffaf2; color: var(--choc); min-width: 0; width: 100%; }
+  .panel2 label { display: block; font-weight: 700; margin: .7rem 0 .3rem; }
+  .row { display: flex; gap: .6rem; } .row > select { width: auto; flex: none; }
+  .panel2 .btn { margin-top: .9rem; width: 100%; }
+  .btn.dark { background: var(--choc); color: var(--cream); box-shadow: 0 5px 0 #000; }
+  .btn.ghost { background: transparent; color: var(--choc); border: 2px solid var(--choc); box-shadow: none; }
+  .msg { margin: .8rem 0 0; padding: .7rem .9rem; border-radius: 12px; font-weight: 600; }
+  .msg.ok { background: #d9f0dc; color: #12391a; } .msg.err { background: #f6d4cf; color: #5a1a12; }
+  .cust { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .cust b { font-family: var(--f-display); font-weight: 400; font-size: 1.7rem; }
+  .big { font-family: var(--f-display); font-size: 2.6rem; color: var(--pink-d); line-height: 1; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .hist { list-style: none; margin: .6rem 0 0; padding: 0; font-size: .95rem; }
+  .hist li { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px dashed rgba(56,23,18,.25); }
+  .plus { color: #1a7a33; font-weight: 700; } .minus { color: #b3261e; font-weight: 700; }
+  small.mut { opacity: .7; }
+  [hidden] { display: none !important; }
+  .linkbtn { background: none; border: 0; color: var(--choc); text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="s">
+    <img src="img/logo.svg" alt="">
+    <h1>Staff · Points</h1><span class="sp"></span>
+    <button class="btn small ghost-light" id="logout" type="button" hidden>Log out</button>
+  </header>
+
+  <section class="panel2" id="login">
+    <h2>Staff login / Connexion</h2>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
+    <button class="btn primary" id="login-btn" type="button">Log in / Se connecter</button>
+    <div class="msg err" id="login-msg" hidden></div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="panel2">
+      <h2>Customer / Client</h2>
+      <label for="ph">Phone number / Téléphone</label>
+      <div class="row">
+        <select id="cc"><option value="+352">🇱🇺 +352</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+49">🇩🇪 +49</option><option value="+351">🇵🇹 +351</option><option value="+34">🇪🇸 +34</option><option value="+39">🇮🇹 +39</option><option value="+31">🇳🇱 +31</option><option value="+44">🇬🇧 +44</option></select>
+        <input id="ph" type="tel" inputmode="tel" placeholder="621 123 456">
+      </div>
+      <button class="btn dark" id="find" type="button">Find / Chercher</button>
+      <div class="msg" id="msg" hidden></div>
+    </section>
+
+    <section class="panel2" id="new" hidden>
+      <h2>New customer / Nouveau client</h2>
+      <label for="nm">Name / Nom</label>
+      <input id="nm" type="text" autocomplete="off" placeholder="Karim Benali" maxlength="60">
+      <button class="btn primary" id="create" type="button">Create / Créer</button>
+    </section>
+
+    <section class="panel2" id="cust" hidden>
+      <div class="cust"><div><b id="c-name"></b><br><small class="mut" id="c-phone"></small></div><div style="text-align:right"><span class="big" id="c-pts"></span><br><small class="mut">points</small></div></div>
+      <label for="eur">Bill amount / Montant de l'addition (€)</label>
+      <input id="eur" type="number" inputmode="decimal" min="0" step="0.01" placeholder="23.50">
+      <button class="btn primary" id="addpts" type="button">Add points / Ajouter les points</button>
+      <label>Redeem / Échanger</label>
+      <div id="rw" class="grid2"></div>
+      <label for="cust-pts">Other amount / Autre montant (points)</label>
+      <div class="row"><input id="cust-pts" type="number" inputmode="numeric" min="1" step="1" placeholder="30"><button class="btn ghost" id="redeem-custom" type="button" style="margin:0;width:auto">Redeem</button></div>
+      <ul class="hist" id="hist"></ul>
+      <p style="margin:1rem 0 0"><button class="linkbtn" id="del" type="button">Delete this customer / Supprimer</button></p>
+    </section>
+
+    <section class="panel2">
+      <h2>Latest customers / Derniers clients <small class="mut" id="total"></small></h2>
+      <ul class="hist" id="recent"></ul>
+    </section>
+
+    <section class="panel2">
+      <h2>Change PIN / Changer le PIN</h2>
+      <label for="pin-old">Current PIN</label><input id="pin-old" type="password" inputmode="numeric">
+      <label for="pin-new">New PIN (6–12 digits)</label><input id="pin-new" type="password" inputmode="numeric">
+      <button class="btn dark" id="chg" type="button">Change PIN</button>
+      <div class="msg" id="chg-msg" hidden></div>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var token = null, cur = null;
+  try { token = sessionStorage.getItem("dalton-staff"); } catch (e) {}
+  var REWARDS = [[50, "Drink"], [100, "Burger"], [200, "Full menu"]];
+  var ERR = { wrong_pin: "Wrong PIN.", too_many: "Too many tries. Wait a few minutes.", unauthorized: "Session expired, log in again.", bad_phone: "Invalid phone number.", bad_name: "Please enter a name.", exists: "This customer already exists.", bad_amount: "Invalid amount.", not_found: "Customer not found.", not_enough: "Not enough points.", bad_pin: "New PIN must be 6–12 digits." };
+
+  function msg(el, text, ok) { el.hidden = !text; el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); }
+  function phone() {
+    var raw = $("#ph").value.trim(), d = raw.replace(/\D/g, "");
+    if (raw.charAt(0) === "+") return "+" + d;
+    if (d.indexOf("00") === 0) return "+" + d.slice(2);
+    return $("#cc").value + d.replace(/^0+/, "");
+  }
+  function api(body) {
+    var h = { "content-type": "application/json" }; if (token) h["x-staff-token"] = token;
+    return fetch("/api/staff", { method: "POST", headers: h, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().then(function (d) { if (r.status === 401 && body.action !== "login" && body.action !== "change_pin") { logout(); } return { s: r.status, d: d }; });
+    });
+  }
+  function err(x) { return ERR[x.d.error] || "Error, try again."; }
+  function show() { $("#login").hidden = !!token; $("#app").hidden = !token; $("#logout").hidden = !token; if (token) recent(); }
+  function logout() { token = null; try { sessionStorage.removeItem("dalton-staff"); } catch (e) {} cur = null; $("#cust").hidden = true; $("#new").hidden = true; show(); }
+
+  $("#login-btn").onclick = function () {
+    api({ action: "login", pin: $("#pin").value }).then(function (x) {
+      if (x.s === 200) { token = x.d.token; try { sessionStorage.setItem("dalton-staff", token); } catch (e) {} $("#pin").value = ""; msg($("#login-msg"), ""); show(); }
+      else msg($("#login-msg"), err(x));
+    }).catch(function () { msg($("#login-msg"), "Network error."); });
+  };
+  $("#pin").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#login-btn").click(); });
+  $("#logout").onclick = logout;
+
+  function renderCust(c, hist) {
+    cur = c; $("#new").hidden = true; $("#cust").hidden = false;
+    $("#c-name").textContent = c.name; $("#c-phone").textContent = c.phone; $("#c-pts").textContent = c.points;
+    var ul = $("#hist"); ul.textContent = "";
+    (hist || []).forEach(function (h) {
+      var li = document.createElement("li"), d = new Date(h.created_at * 1000);
+      var a = document.createElement("span"); a.textContent = d.toLocaleDateString() + " · " + (h.note || "");
+      var b = document.createElement("span"); b.className = h.delta > 0 ? "plus" : "minus"; b.textContent = (h.delta > 0 ? "+" : "") + h.delta;
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+    var rw = $("#rw"); rw.textContent = "";
+    REWARDS.forEach(function (r) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.style.margin = "0";
+      b.textContent = r[0] + " · " + r[1]; b.disabled = c.points < r[0]; if (b.disabled) b.style.opacity = ".4";
+      b.onclick = function () { redeem(r[0], r[1]); }; rw.appendChild(b);
+    });
+  }
+  function find() {
+    var p = phone(); msg($("#msg"), "");
+    api({ action: "lookup", phone: p }).then(function (x) {
+      if (x.s !== 200) { msg($("#msg"), err(x)); return; }
+      if (x.d.found) renderCust(x.d.customer, x.d.history);
+      else { cur = null; $("#cust").hidden = true; $("#new").hidden = false; msg($("#msg"), "No customer with this number. Create one below.", false); $("#nm").focus(); }
+    });
+  }
+  $("#find").onclick = find;
+  $("#ph").addEventListener("keydown", function (e) { if (e.key === "Enter") find(); });
+  $("#create").onclick = function () {
+    api({ action: "add_customer", phone: phone(), name: $("#nm").value }).then(function (x) {
+      if (x.s === 200) { $("#nm").value = ""; msg($("#msg"), "Customer created.", true); find(); recent(); } else msg($("#msg"), err(x));
+    });
+  };
+  $("#addpts").onclick = function () {
+    if (!cur) return;
+    api({ action: "add_points", phone: cur.phone, euros: parseFloat($("#eur").value) }).then(function (x) {
+      if (x.s === 200) { $("#eur").value = ""; msg($("#msg"), "+" + x.d.added + " points added.", true); find(); recent(); } else msg($("#msg"), err(x));
+    });
+  };
+  function redeem(pts, label) {
+    if (!cur || !confirm("Redeem " + pts + " points (" + label + ") for " + cur.name + "?")) return;
+    api({ action: "redeem", phone: cur.phone, points: pts, note: "Reward: " + label }).then(function (x) {
+      if (x.s === 200) { msg($("#msg"), "Done. " + x.d.points + " points left.", true); find(); recent(); } else msg($("#msg"), err(x));
+    });
+  }
+  $("#redeem-custom").onclick = function () { var n = parseInt($("#cust-pts").value, 10); if (n > 0) { redeem(n, "Custom"); $("#cust-pts").value = ""; } };
+  $("#del").onclick = function () {
+    if (!cur || !confirm("Delete " + cur.name + " and all their points? This cannot be undone.")) return;
+    api({ action: "delete_customer", phone: cur.phone }).then(function (x) {
+      if (x.s === 200) { cur = null; $("#cust").hidden = true; msg($("#msg"), "Customer deleted.", true); recent(); } else msg($("#msg"), err(x));
+    });
+  };
+  function recent() {
+    api({ action: "recent" }).then(function (x) {
+      if (x.s !== 200) return;
+      $("#total").textContent = "(" + x.d.total + ")";
+      var ul = $("#recent"); ul.textContent = "";
+      x.d.customers.forEach(function (c) {
+        var li = document.createElement("li");
+        var a = document.createElement("button"); a.className = "linkbtn"; a.textContent = c.name + " · " + c.phone;
+        a.onclick = function () { $("#ph").value = c.phone; find(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        var b = document.createElement("span"); b.textContent = c.points + " pts";
+        li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+      });
+    });
+  }
+  $("#chg").onclick = function () {
+    api({ action: "change_pin", pin: $("#pin-old").value, new_pin: $("#pin-new").value }).then(function (x) {
+      if (x.s === 200) { msg($("#chg-msg"), "PIN changed. Log in again.", true); $("#pin-old").value = ""; $("#pin-new").value = ""; setTimeout(logout, 1500); }
+      else msg($("#chg-msg"), err(x));
+    });
+  };
+  show();
+})();
+</script>
+</body>
+</html>
