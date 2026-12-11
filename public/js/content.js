@@ -15,6 +15,7 @@ window.DALTON = {
     orders: [
       { label: "Uber Eats", branch: "Esch-sur-Alzette", url: "https://www.ubereats.com/lu/store/dalton-eats-esch/2JWbXZLCVKCnZjtfXvHTeg" },
       { label: "Wolt", branch: "Esch-sur-Alzette", url: "https://wolt.com/en/lux/luxembourg-south/restaurant/chez-dalton-esch" },
+      { label: "Uber Eats", branch: ["Luxembourg City", "Luxembourg-Ville", "Luxemburg-Stadt"], url: "https://www.ubereats.com/lu/store/dalton-eats-luxembourg-ville/1QiX9DnJUSaaJmtiKTm2HQ" },
       { label: "Wolt", branch: ["Luxembourg City", "Luxembourg-Ville", "Luxemburg-Stadt"], url: "https://wolt.com/en/lux/luxembourg/restaurant/dalton-eats" }
     ],
     // The restaurants. hours: 0 = Sunday ... 6 = Saturday, each a list of [open, close] slots, or closed:true
