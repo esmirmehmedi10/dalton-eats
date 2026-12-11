@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalton Eat's | Saloon-style kitchen</title>
+<meta name="claude:search" content="Website for Dalton Eat's, a Wild West themed restaurant. Scroll through a sunset desert hero, a tabbed menu with prices, a photo gallery and opening hours with a live open or closed status. Switch between French, English and German. Dark leather, rust red, gold and sand colours; saloon, western, BBQ and burger restaurant look.">
+<meta name="description" content="Dalton Eat's: slow-smoked meats, burgers and cold drinks with a Wild West attitude. Menu, photos, opening hours and directions.">
+<meta name="theme-color" content="#17110c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dalton Eat's | Saloon-style kitchen">
+<meta property="og:description" content="Slow-smoked meats, burgers and cold drinks with a Wild West attitude.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600;700&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 100 100"><polygon fill="currentColor" points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38"/></symbol>
+    <symbol id="i-cactus" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 16V90" stroke-width="24"/><path d="M38 64H27Q18 64 18 55V38" stroke-width="12"/><path d="M62 52H73Q82 52 82 43V26" stroke-width="12"/></g></symbol>
+    <symbol id="i-burger" viewBox="0 0 100 100"><g fill="currentColor"><path d="M12 46Q12 14 50 14T88 46Z"/><path d="M10 52H90Q90 60 80 60L72 66L62 60L52 66L42 60L32 66L22 60Q10 60 10 52Z"/><rect x="10" y="68" width="80" height="9" rx="4.5"/><path d="M14 80H86Q86 90 76 90H24Q14 90 14 80Z"/></g></symbol>
+    <symbol id="i-ribs" viewBox="0 0 100 100"><g fill="currentColor" transform="rotate(-35 50 50)"><rect x="16" y="42" width="68" height="16" rx="8"/><circle cx="16" cy="41" r="9"/><circle cx="16" cy="59" r="9"/><circle cx="84" cy="41" r="9"/><circle cx="84" cy="59" r="9"/></g></symbol>
+    <symbol id="i-beer" viewBox="0 0 100 100"><g fill="currentColor"><path d="M20 30H64V84Q64 90 58 90H26Q20 90 20 84Z"/><circle cx="28" cy="26" r="11"/><circle cx="44" cy="22" r="13"/><circle cx="58" cy="27" r="10"/></g><path d="M64 42H74Q84 42 84 52V64Q84 74 74 74H64" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 100 100"><path fill="currentColor" d="M52 4C58 26 80 38 78 64C77 84 64 96 50 96C34 96 22 84 22 66C22 50 32 44 38 30C42 38 44 42 46 44C48 30 46 18 52 4Z"/></symbol>
+    <symbol id="i-hat" viewBox="0 0 100 100"><path fill="currentColor" d="M4 64C16 76 30 78 50 74C70 78 84 76 96 64C86 66 78 62 74 54L70 32C66 22 58 20 50 24C42 20 34 22 30 32L26 54C22 62 14 66 4 64Z"/></symbol>
+    <symbol id="i-boot" viewBox="0 0 100 100"><path fill="currentColor" d="M32 6H60V50L84 60Q94 64 92 76V88H26Q20 88 20 80L24 56Z"/></symbol>
+    <symbol id="i-tumble" viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="30" cy="30" r="24"/><path d="M8 24Q30 40 52 20M10 40Q32 18 50 40M20 8Q36 30 22 52M42 8Q26 30 40 52M6 32H54"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Dalton Eat's">
+      <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+      <span>Dalton Eat's</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#menu" data-i18n="nav_menu">Menu</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#visit" data-i18n="nav_visit">Visit</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n-label="nav_toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="hero-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#150d26"/>
+        <stop offset=".3" stop-color="#4e2142"/>
+        <stop offset=".52" stop-color="#b8412f"/>
+        <stop offset=".70" stop-color="#ec8a35"/>
+        <stop offset="1" stop-color="#f8c869"/>
+      </linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe29a"/>
+        <stop offset="1" stop-color="#f2993a"/>
+      </linearGradient>
+      <mask id="stripes">
+        <rect width="1440" height="900" fill="#fff"/>
+        <rect y="672" width="1440" height="3" fill="#000"/>
+        <rect y="696" width="1440" height="5" fill="#000"/>
+        <rect y="722" width="1440" height="7" fill="#000"/>
+        <rect y="750" width="1440" height="9" fill="#000"/>
+      </mask>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <g fill="#ffe9b8" opacity=".8">
+      <circle cx="140" cy="90" r="2"/><circle cx="330" cy="180" r="1.600"/><circle cx="520" cy="60" r="2.200"/>
+      <circle cx="760" cy="130" r="1.500"/><circle cx="980" cy="70" r="2"/><circle cx="1180" cy="170" r="1.800"/>
+      <circle cx="1340" cy="80" r="2.200"/><circle cx="640" cy="230" r="1.300"/><circle cx="1070" cy="250" r="1.400"/>
+    </g>
+    <g mask="url(#stripes)"><circle cx="720" cy="700" r="190" fill="url(#sun)"/></g>
+    <path fill="#8e3a2c" opacity=".9" d="M0 790V690H70L92 656H232L256 696H302V730H520L542 712H640V752H900L922 694H1000L1022 660H1182L1204 700H1262V732H1440V790Z"/>
+    <path fill="#5c2520" d="M0 830V762H180L204 732H332L354 768H424V806H760L782 780H862V818H1100L1122 752H1250L1276 776H1322V812H1440V830Z"/>
+    <path fill="#1c0f0a" d="M0 900V838Q360 812 720 834T1440 828V900Z"/>
+    <g color="#100906">
+      <use href="#i-cactus" x="60" y="640" width="230" height="230"/>
+      <use href="#i-cactus" x="1150" y="676" width="190" height="190"/>
+      <use href="#i-cactus" x="520" y="742" width="120" height="120"/>
+      <use href="#i-cactus" x="850" y="758" width="100" height="100"/>
+    </g>
+  </svg>
+  <div class="hero-shade"></div>
+
+  <div class="tumble" aria-hidden="true"><svg><use href="#i-tumble"/></svg></div>
+
+  <div class="container hero-inner">
+    <p class="kicker" data-i18n="hero_kicker">Saloon-style kitchen</p>
+    <h1><span>Dalton</span> <span>Eat's</span></h1>
+    <p class="lead" data-i18n="hero_lead">Slow-smoked meat, juicy burgers and cold drinks, served with a pinch of Wild West attitude.</p>
+    <div class="cta">
+      <a class="btn" href="#menu" data-i18n="cta_menu">See the menu</a>
+      <a class="btn ghost" href="#visit" data-i18n="cta_visit">Find us</a>
+    </div>
+  </div>
+
+  <aside class="wanted" aria-hidden="true">
+    <b data-i18n="wanted_1">Wanted</b>
+    <svg class="icon" aria-hidden="true"><use href="#i-hat"/></svg>
+    <strong data-i18n="wanted_2">Hungry outlaws</strong>
+    <small data-i18n="wanted_3">Reward: one unforgettable meal</small>
+  </aside>
+</section>
+
+<div class="marquee" aria-hidden="false"><div class="marquee-track"></div></div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section">
+  <div class="container">
+    <div class="about-head reveal">
+      <p class="eyebrow" data-i18n="about_eyebrow">Our story</p>
+      <h2 data-i18n="about_title">Pull up a chair, partner.</h2>
+      <p class="about-text" data-i18n="about_text"></p>
+    </div>
+    <div class="features">
+      <article class="feature reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>
+        <h3 data-i18n="f1t">Smoked low &amp; slow</h3>
+        <p data-i18n="f1d"></p>
+      </article>
+      <article class="feature reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-burger"/></svg>
+        <h3 data-i18n="f2t">Burgers to order</h3>
+        <p data-i18n="f2d"></p>
+      </article>
+      <article class="feature reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-hat"/></svg>
+        <h3 data-i18n="f3t">Saloon spirit</h3>
+        <p data-i18n="f3d"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu section saw saw-leather" id="menu">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="menu_eyebrow">The menu</p>
+      <h2 data-i18n="menu_title">Grub worth riding for</h2>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="panels" id="panels"></div>
+    <p class="menu-note" data-i18n="menu_note"></p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery section saw saw-paper" id="gallery">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="gal_eyebrow">Gallery</p>
+      <h2 data-i18n="gal_title">A taste of the ranch</h2>
+    </div>
+    <div class="grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit section saw saw-ink" id="visit">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="visit_eyebrow">Visit us</p>
+      <h2 data-i18n="visit_title">Saddle up and come on over</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="cards">
+        <div class="card reveal">
+          <h3 data-i18n="hours_title">Opening hours</h3>
+          <div class="status" id="status"></div>
+          <ul class="hours" id="hours"></ul>
+        </div>
+        <div class="card reveal">
+          <h3 data-i18n="addr_title">Find us</h3>
+          <p class="line"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="addr"></span></p>
+          <h3 class="second" data-i18n="contact_title">Say howdy</h3>
+          <p class="line"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a id="tel" href="#"></a></p>
+          <p class="line"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a id="mail" href="#"></a></p>
+          <div class="actions">
+            <a class="btn small" id="btn-call" href="#" data-i18n="btn_call">Call us</a>
+            <a class="btn small ghost-dark" id="btn-dir" href="#" target="_blank" rel="noopener" data-i18n="btn_dir">Get directions</a>
+            <a class="btn small ghost-dark" id="btn-mail" href="#" data-i18n="btn_mail">Email us</a>
+          </div>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer saw saw-paper">
+  <div class="container foot">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Dalton Eat's</span></div>
+    <p>&copy; <span id="year">2026</span> Dalton Eat's. <span data-i18n="footer_rights">All rights reserved.</span></p>
+    <a href="#top" data-i18n="footer_top">Back to top</a>
+  </div>
+</footer>
+
+<dialog id="lightbox"><img alt=""></dialog>
+
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
