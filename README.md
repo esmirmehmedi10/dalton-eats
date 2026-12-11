@@ -5,15 +5,18 @@ Hosted on Cloudflare Pages, deployed from GitHub on every push to `main`.
 
 ## Edit the content
 Everything is in `public/js/content.js`:
-- `SITE`: phone, email, address, map query, opening hours. Set `placeholder: false` when done.
-- `MENU`: dishes and prices (each description is `[English, Français, Deutsch]`).
+- `SITE`: address, hours, order link, phone and email (empty phone/email are hidden).
+- `MENU`: dishes and prices (descriptions are `[English, Français, Deutsch]`).
+- `PHOTOS`: which photos exist.
 - `I18N`: all other texts.
 
 ## Add photos
-Drop `1.jpg` to `8.jpg` into `public/img/gallery/` (landscape, about 1600 px wide, under 400 KB each).
-Tiles without a photo show an illustration instead.
+- Dish photo: save it as `public/img/menu/<id>.jpg` (the `id` is in `MENU`, e.g. `box-du-peuple`)
+  and add that id to `PHOTOS.menu`.
+- Gallery: save `public/img/gallery/1.jpg`, `2.jpg`, ... and set `PHOTOS.gallery` to the count.
+  The gallery section stays hidden until it is above 0.
+Use landscape photos about 1200 px wide, under 300 KB each.
 
 ## Deploy
-1. Create a GitHub repo and push this folder to `main`.
-2. In the repo, add secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit permission) and `CLOUDFLARE_ACCOUNT_ID`.
-3. The workflow in `.github/workflows/deploy.yml` publishes `public/` to the Pages project `dalton-eats`.
+Push to `main`. `.github/workflows/deploy.yml` publishes `public/` to the Pages project `dalton-eats`
+(needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).

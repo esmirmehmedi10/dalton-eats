@@ -1,120 +1,85 @@
 /* ==========================================================================
    Dalton Eat's - all editable content lives in this file.
-   Change SITE (contact, hours), MENU (dishes, prices) and I18N (texts).
-   Every translated text is [English, Français, Deutsch].
+   SITE: contact + opening hours   PHOTOS: which photos exist
+   MENU: dishes and prices         I18N: texts, each [English, Français, Deutsch]
    ========================================================================== */
 
 window.DALTON = {
 
   SITE: {
     name: "Dalton Eat's",
-    placeholder: true,                       // set to false once real details are filled in
-    phone: "+352 00 00 00 00",               // PLACEHOLDER
-    phoneHref: "+3520000000",                // PLACEHOLDER (digits only)
-    email: "hello@example.com",              // PLACEHOLDER
-    address: ["Rue de l'Exemple 1", "L-0000 Luxembourg"],   // PLACEHOLDER
-    mapQuery: "Luxembourg City",             // what the map shows: use the full address
+    placeholder: false,
+    phone: "",                                   // e.g. "+352 12 34 56 78": leave empty to hide the call button
+    phoneHref: "",                               // digits only, e.g. "+35212345678"
+    email: "",                                   // leave empty to hide
+    address: ["53 Rue de la Libération", "L-4210 Esch-sur-Alzette"],
+    mapQuery: "53 Rue de la Libération, 4210 Esch-sur-Alzette, Luxembourg",
+    orderUrl: "https://www.ubereats.com/lu/store/dalton-eats-esch/2JWbXZLCVKCnZjtfXvHTeg",
     timezone: "Europe/Luxembourg",
     // 0 = Sunday ... 6 = Saturday. Use closed:true for a day off.
     hours: {
-      1: { closed: true },
-      2: { open: "11:30", close: "22:00" },
-      3: { open: "11:30", close: "22:00" },
-      4: { open: "11:30", close: "22:00" },
-      5: { open: "11:30", close: "23:00" },
-      6: { open: "11:30", close: "23:00" },
-      0: { open: "12:00", close: "21:00" }
-    },
-    gallery: 8                               // photos expected: img/gallery/1.jpg ... 8.jpg
+      1: { open: "11:00", close: "23:15" },
+      2: { open: "11:00", close: "23:15" },
+      3: { open: "11:00", close: "23:15" },
+      4: { open: "11:00", close: "23:15" },
+      5: { open: "11:00", close: "23:15" },
+      6: { open: "11:00", close: "23:15" },
+      0: { open: "11:00", close: "23:15" }
+    }
   },
 
-  /* Menu categories, in display order. Items: n = name, p = price (EUR),
-     d = [en, fr, de] description, t = tags (veg, hot, fav) */
+  /* Photos. menu: list of item ids that have a file img/menu/<id>.jpg
+     gallery: number of files img/gallery/1.jpg ... N.jpg (0 hides the gallery section) */
+  PHOTOS: { menu: [], gallery: 0 },
+
+  /* Menu. id = photo file name, n = name, p = price (EUR), d = [en, fr, de] or omitted, t = tags (fav, hot) */
   MENU: [
-    { c: "starters", items: [
-      { n: "Crispy Onion Rings", p: 6.5, t: ["veg"], d: [
-        "Beer-battered, golden and crunchy, with smoky dip.",
-        "En pâte à la bière, dorés et croustillants, sauce fumée.",
-        "Im Bierteig, goldbraun und knusprig, mit Rauch-Dip."] },
-      { n: "Loaded Nachos", p: 9.5, t: ["veg"], d: [
-        "Melted cheese, jalapeños, pico de gallo and sour cream.",
-        "Fromage fondu, jalapeños, pico de gallo et crème aigre.",
-        "Geschmolzener Käse, Jalapeños, Pico de Gallo und saure Sahne."] },
-      { n: "Buffalo Wings", p: 9, t: ["hot"], d: [
-        "Eight wings in a spicy glaze, with ranch dressing.",
-        "Huit ailes de poulet au glaçage épicé, sauce ranch.",
-        "Acht Wings mit scharfer Glasur und Ranch-Dressing."] },
-      { n: "Chili Cheese Fries", p: 8, t: [], d: [
-        "Crispy fries under beef chili and cheddar.",
-        "Frites croustillantes, chili de bœuf et cheddar.",
-        "Knusprige Pommes mit Rinder-Chili und Cheddar."] }
+    { c: "rice", items: [
+      { id: "sweet-rice", n: "Sweet Rice", p: 12, t: [], d: [
+        "Crispy chicken with sweet chili sauce, crispy onions and house white sauce. Sweet and spicy.",
+        "Poulet croustillant, sauce sweet chili, oignons croustillants et sauce blanche maison. Sucré-épicé.",
+        "Knuspriges Hähnchen mit Sweet-Chili-Sauce, knusprigen Zwiebeln und weißer Haussauce. Süß und scharf."] },
+      { id: "spicy-rice", n: "Spicy Rice", p: 12, t: ["hot"], d: [
+        "Basmati rice with breaded chicken, house sauce and a spicy chili sauce.",
+        "Riz basmati, poulet pané, sauce maison et sauce chili piquante.",
+        "Basmatireis mit paniertem Hähnchen, Haussauce und scharfer Chilisauce."] },
+      { id: "original-rice", n: "Original Rice", p: 14, t: [], d: [
+        "Basmati rice with tender sliced beef, peppers and onions, topped with the house sauce.",
+        "Riz basmati, bœuf tendre émincé, poivrons et oignons, nappé de sauce maison.",
+        "Basmatireis mit zartem Rindfleisch in Streifen, Paprika und Zwiebeln, mit Haussauce."] }
+    ]},
+    { c: "boxes", items: [
+      { id: "box-du-peuple", n: "Box du Peuple", p: 14, t: ["fav"], d: [
+        "One beef burger and one chicken burger on potato buns, 2 tenders or 3 wings, a drink of your choice, fries and 2 sauces. Made to share.",
+        "Un burger bœuf et un burger poulet (buns pomme de terre), 2 tenders ou 3 wings, une boisson au choix, des frites et 2 sauces. À partager.",
+        "Ein Rindfleisch- und ein Hähnchenburger (Kartoffelbrötchen), 2 Tenders oder 3 Wings, ein Getränk nach Wahl, Pommes und 2 Saucen. Zum Teilen."] },
+      { id: "box-premium", n: "Box Premium", p: 16, t: [], d: [
+        "Golden, crispy fries and 2 sauces of your choice. A generous box, perfect to share.",
+        "Frites dorées et croustillantes et 2 sauces au choix. Une box généreuse, idéale à partager.",
+        "Goldene, knusprige Pommes und 2 Saucen nach Wahl. Eine großzügige Box, ideal zum Teilen."] }
     ]},
     { c: "burgers", items: [
-      { n: "The Outlaw", p: 15.5, t: ["fav"], d: [
-        "Beef patty, cheddar, crispy bacon, pickles and BBQ sauce.",
-        "Steak de bœuf, cheddar, bacon croustillant, cornichons et sauce BBQ.",
-        "Rindfleisch-Patty, Cheddar, knuspriger Speck, Gurken und BBQ-Sauce."] },
-      { n: "The Sheriff", p: 14.5, t: [], d: [
-        "Beef patty, Swiss cheese, caramelised onions and mustard mayo.",
-        "Steak de bœuf, emmental, oignons caramélisés et mayo moutarde.",
-        "Rindfleisch-Patty, Schweizer Käse, karamellisierte Zwiebeln, Senf-Mayo."] },
-      { n: "Pulled Pork Burger", p: 14, t: [], d: [
-        "Slow-smoked pulled pork, crunchy coleslaw, BBQ glaze.",
-        "Effiloché de porc fumé lentement, coleslaw croquant, glaçage BBQ.",
-        "Langsam geräuchertes Pulled Pork, knackiger Krautsalat, BBQ-Glasur."] },
-      { n: "Prairie Veggie", p: 13.5, t: ["veg"], d: [
-        "Plant-based patty, avocado, tomato and chipotle mayo.",
-        "Steak végétal, avocat, tomate et mayo chipotle.",
-        "Pflanzliches Patty, Avocado, Tomate und Chipotle-Mayo."] }
+      { id: "smash-burger", n: "Smash Burger", p: 7, t: [] },
+      { id: "daltons-menu", n: "The Dalton's Menu", p: 14.8, t: [] },
+      { id: "smokey-menu", n: "The Smokey Menu", p: 14, t: [] },
+      { id: "william-menu", n: "William Menu", p: 15, t: [] },
+      { id: "joe", n: "Joe", p: 10, t: [] }
     ]},
-    { c: "wraps", items: [
-      { n: "The Baguette", p: 8.5, t: [], d: [
-        "Crusty baguette with ham, cheese, rocket, red onion and tomato.",
-        "Baguette croustillante, jambon, fromage, roquette, oignon rouge et tomate.",
-        "Knuspriges Baguette mit Schinken, Käse, Rucola, roten Zwiebeln und Tomate."] },
-      { n: "Crispy Chicken Sandwich", p: 9.5, t: ["fav"], d: [
-        "Crispy chicken, lettuce, tomato, pickles and house sauce.",
-        "Poulet croustillant, salade, tomate, cornichons et sauce maison.",
-        "Knuspriges Hähnchen, Salat, Tomate, Gurken und Haussauce."] },
-      { n: "Grilled Wrap", p: 8.5, t: [], d: [
-        "Warm grilled wrap with seasoned meat, fries, salad and garlic sauce.",
-        "Wrap grillé avec viande épicée, frites, salade et sauce à l'ail.",
-        "Warmer gegrillter Wrap mit gewürztem Fleisch, Pommes, Salat und Knoblauchsauce."] },
-      { n: "Wings & Salad Box", p: 12, t: ["hot"], d: [
-        "Crispy chicken wings on a fresh salad with avocado and tomato.",
-        "Ailes de poulet croustillantes sur salade fraîche, avocat et tomate.",
-        "Knusprige Hähnchenflügel auf frischem Salat mit Avocado und Tomate."] }
+    { c: "philly", items: [
+      { id: "original-philly", n: "The Original Philly's", p: 12.9, t: ["fav"], d: [
+        "Long potato bun, sliced beef, cooked onion, caramelised bell pepper, mature cheddar, lettuce and Philadelphia cream cheese.",
+        "Pain long pomme de terre, bœuf émincé, oignon cuit, poivron caramélisé, cheddar affiné, salade et Philadelphia.",
+        "Langes Kartoffelbrötchen, Rindfleisch in Streifen, gegarte Zwiebeln, karamellisierte Paprika, gereifter Cheddar, Salat und Philadelphia."] },
+      { id: "chicin-philly", n: "The Chic'in Philly's", p: 15.8, t: [] },
+      { id: "dalton-philly", n: "The Dalton Philly's", p: 16.8, t: [] }
     ]},
-    { c: "sides", items: [
-      { n: "Fries", p: 4.5, t: ["veg"], d: [
-        "Crispy and salted.", "Croustillantes et salées.", "Knusprig und gesalzen."] },
-      { n: "Coleslaw", p: 4, t: ["veg"], d: [
-        "Creamy and crunchy.", "Crémeux et croquant.", "Cremig und knackig."] },
-      { n: "Mac & Cheese", p: 6, t: ["veg"], d: [
-        "Baked with a golden cheese crust.", "Gratiné, avec une croûte de fromage dorée.", "Überbacken mit goldener Käsekruste."] },
-      { n: "Corn on the Cob", p: 4.5, t: ["veg"], d: [
-        "Grilled with butter and herbs.", "Grillé, beurre et herbes.", "Gegrillt, mit Butter und Kräutern."] }
+    { c: "more", items: [
+      { id: "tacos-tenders", n: "Tacos Tenders", p: 9, t: [] },
+      { id: "tray-beef", n: "Tray Beef", p: 16.9, t: [] },
+      { id: "tenders-4", n: "4 Tenders", p: 6.9, t: [] },
+      { id: "frite-cheddar-bacon", n: "Frite Cheddar Bacon", p: 5.9, t: [] }
     ]},
-    { c: "desserts", items: [
-      { n: "Apple Pie", p: 6.5, t: ["veg"], d: [
-        "Warm, with a scoop of vanilla ice cream.", "Chaude, avec une boule de glace vanille.", "Warm, mit einer Kugel Vanilleeis."] },
-      { n: "Chocolate Brownie", p: 7, t: ["veg"], d: [
-        "Fudgy, served warm with whipped cream.", "Fondant, servi tiède avec de la chantilly.", "Saftig, warm serviert mit Schlagsahne."] },
-      { n: "New York Cheesecake", p: 6.5, t: ["veg"], d: [
-        "Creamy, on a buttery biscuit base.", "Crémeux, sur un sablé au beurre.", "Cremig, auf Butterkeksboden."] },
-      { n: "Ice Cream Sundae", p: 5.5, t: ["veg"], d: [
-        "Three scoops, sauce and nuts.", "Trois boules, sauce et noix.", "Drei Kugeln, Sauce und Nüsse."] }
-    ]},
-    { c: "drinks", items: [
-      { n: "Homemade Iced Tea", p: 4.5, t: ["veg"], d: [
-        "Peach or lemon.", "Pêche ou citron.", "Pfirsich oder Zitrone."] },
-      { n: "Craft Beer (33 cl)", p: 5.5, t: [], d: [
-        "Ask for today's selection.", "Demandez la sélection du jour.", "Fragen Sie nach der Tagesauswahl."] },
-      { n: "Whiskey Sour", p: 10, t: [], d: [
-        "Bourbon, lemon, a touch of sugar.", "Bourbon, citron, une touche de sucre.", "Bourbon, Zitrone, ein Hauch Zucker."] },
-      { n: "Coffee", p: 3, t: ["veg"], d: [
-        "Strong, black and honest.", "Fort, noir et sincère.", "Stark, schwarz und ehrlich."] }
-    ]}
+    { c: "drinks", drinks: ["Cristaline", "Coca-Cola", "Coca-Cola Zero", "Coca-Cola Cherry", "Fanta Orange"] }
   ],
 
   I18N: {
@@ -122,58 +87,53 @@ window.DALTON = {
     nav_menu:    ["Menu", "La carte", "Speisekarte"],
     nav_gallery: ["Gallery", "Galerie", "Galerie"],
     nav_visit:   ["Visit", "Venir", "Besuch"],
+    nav_order:   ["Order", "Commander", "Bestellen"],
     nav_toggle:  ["Open menu", "Ouvrir le menu", "Menü öffnen"],
 
-    hero_kicker: ["Burgers, sandwiches & wraps", "Burgers, sandwichs & wraps", "Burger, Sandwiches & Wraps"],
-    hero_lead:   ["Big flavours, generous portions and a pinch of Wild West attitude. Made fresh, served fast.",
-                  "De grosses saveurs, des portions généreuses et une pincée d'esprit Far West. Préparé frais, servi vite.",
-                  "Große Aromen, großzügige Portionen und eine Prise Wildwest-Attitüde. Frisch zubereitet, schnell serviert."],
+    hero_halal:  ["100% Halal", "100 % Halal", "100 % Halal"],
+    hero_kicker: ["Western-style kitchen", "Cuisine à l'ambiance western", "Küche mit Western-Flair"],
+    hero_t1:     ["Big flavours.", "De grosses saveurs.", "Große Aromen."],
+    hero_t2:     ["Wild attitude.", "Esprit sauvage.", "Wilde Attitüde."],
+    hero_lead:   ["Smash burgers, Philly's, crispy rice bowls and sharing boxes, served in Esch-sur-Alzette.",
+                  "Smash burgers, Philly's, riz crousty et box à partager, servis à Esch-sur-Alzette.",
+                  "Smash Burger, Philly's, knuspriger Reis und Sharing-Boxen in Esch-sur-Alzette."],
+    cta_order:   ["Order on Uber Eats", "Commander sur Uber Eats", "Bei Uber Eats bestellen"],
     cta_menu:    ["See the menu", "Voir la carte", "Zur Speisekarte"],
-    cta_visit:   ["Find us", "Nous trouver", "So finden Sie uns"],
-    wanted_1:    ["Wanted", "Recherchés", "Gesucht"],
-    wanted_2:    ["Hungry outlaws", "Affamés en cavale", "Hungrige Outlaws"],
-    wanted_3:    ["Reward: one unforgettable meal", "Récompense : un repas inoubliable", "Belohnung: ein unvergessliches Essen"],
 
-    m1: ["Burgers", "Burgers", "Burger"],
-    m2: ["Sandwiches", "Sandwichs", "Sandwiches"],
-    m3: ["Wraps", "Wraps", "Wraps"],
-    m4: ["Crispy wings", "Ailes croustillantes", "Knusprige Wings"],
+    m1: ["100% Halal", "100 % Halal", "100 % Halal"],
+    m2: ["Smash burgers", "Smash burgers", "Smash Burger"],
+    m3: ["Philly's", "Philly's", "Philly's"],
+    m4: ["Crousty rice", "Riz crousty", "Crousty Reis"],
+    m5: ["Sharing boxes", "Box à partager", "Sharing-Boxen"],
 
     about_eyebrow: ["Our story", "Notre esprit", "Unser Spirit"],
     about_title:   ["Pull up a chair, partner.", "Prenez place, partenaire.", "Setzt euch, Partner."],
-    about_text:    ["Dalton Eat's is where good food meets a little frontier mischief. Our burgers are built to order, our sandwiches and wraps are packed generously, and everything is made fresh. Come hungry, leave happy.",
-                    "Chez Dalton Eat's, la bonne cuisine rencontre un brin de malice du Far West. Nos burgers sont préparés à la commande, nos sandwichs et wraps sont généreusement garnis et tout est fait frais. Venez avec l'appétit, repartez le sourire aux lèvres.",
-                    "Bei Dalton Eat's trifft gutes Essen auf einen Hauch Pioniergeist. Unsere Burger entstehen auf Bestellung, Sandwiches und Wraps sind großzügig belegt und alles ist frisch zubereitet. Kommt hungrig, geht glücklich."],
-    f1t: ["Made fresh", "Préparé frais", "Frisch zubereitet"],
-    f1d: ["Fresh ingredients, prepared when you order.", "Des produits frais, préparés à la commande.", "Frische Zutaten, zubereitet auf Bestellung."],
-    f2t: ["Burgers to order", "Burgers à la commande", "Burger auf Bestellung"],
-    f2d: ["Juicy, stacked high and grilled when you order.", "Juteux, bien garnis et grillés au moment de la commande.", "Saftig, hoch gestapelt und frisch gegrillt."],
-    f3t: ["Saloon spirit", "Esprit saloon", "Saloon-Spirit"],
-    f3d: ["Warm welcome, big plates, good company.", "Accueil chaleureux, grandes assiettes, bonne ambiance.", "Herzlicher Empfang, große Teller, gute Gesellschaft."],
+    about_text:    ["Dalton Eat's brings a western-style kitchen to Esch-sur-Alzette: smash burgers, Philly's, crispy rice bowls and generous boxes made for sharing. Come hungry, leave happy.",
+                    "Dalton Eat's apporte une cuisine à l'ambiance western à Esch-sur-Alzette : smash burgers, Philly's, riz crousty et box généreuses à partager. Venez avec l'appétit, repartez le sourire aux lèvres.",
+                    "Dalton Eat's bringt eine Küche mit Western-Flair nach Esch-sur-Alzette: Smash Burger, Philly's, knuspriger Reis und großzügige Boxen zum Teilen. Kommt hungrig, geht glücklich."],
+    f1t: ["Halal kitchen", "Cuisine halal", "Halal-Küche"],
+    f1d: ["Our whole menu is halal, for everyone to enjoy.", "Toute notre carte est halal, pour que chacun en profite.", "Unsere gesamte Karte ist halal, für alle zum Genießen."],
+    f2t: ["Smashed & stacked", "Smashé et bien garni", "Gesmasht & hoch gestapelt"],
+    f2d: ["Smash burgers and Philly's on soft potato buns.", "Smash burgers et Philly's dans des buns moelleux à la pomme de terre.", "Smash Burger und Philly's auf weichen Kartoffelbrötchen."],
+    f3t: ["Made to share", "Fait pour partager", "Zum Teilen gemacht"],
+    f3d: ["Boxes and trays loaded for the whole table.", "Des box et plateaux bien remplis pour toute la tablée.", "Boxen und Trays für den ganzen Tisch."],
 
     menu_eyebrow: ["The menu", "La carte", "Die Karte"],
     menu_title:   ["Grub worth riding for", "Des plats pour lesquels on chevauche", "Essen, für das man reitet"],
     menu_note:    ["Prices in euros. Please ask our team about allergens.", "Prix en euros. Demandez à notre équipe pour les allergènes.", "Preise in Euro. Bitte fragen Sie unser Team nach Allergenen."],
-    cat_starters: ["Starters", "Entrées", "Vorspeisen"],
+    menu_more:    ["Full menu and delivery", "Carte complète et livraison", "Komplette Karte und Lieferung"],
+    cat_rice:     ["Crousty Rice", "Riz Crousty", "Crousty Reis"],
+    cat_boxes:    ["Boxes", "Box", "Boxen"],
     cat_burgers:  ["Burgers", "Burgers", "Burger"],
-    cat_wraps:    ["Sandwiches & wraps", "Sandwichs & wraps", "Sandwiches & Wraps"],
-    cat_sides:    ["Sides", "Accompagnements", "Beilagen"],
-    cat_desserts: ["Desserts", "Desserts", "Desserts"],
+    cat_philly:   ["Philly's", "Philly's", "Philly's"],
+    cat_more:     ["Tacos & snacks", "Tacos & snacks", "Tacos & Snacks"],
     cat_drinks:   ["Drinks", "Boissons", "Getränke"],
-    tag_veg:      ["Veggie", "Végé", "Vegetarisch"],
+    drinks_note:  ["Soft drinks and water. Ask our team for today's selection.", "Sodas et eau. Demandez la sélection du jour à notre équipe.", "Softdrinks und Wasser. Fragen Sie unser Team nach der Tagesauswahl."],
     tag_hot:      ["Spicy", "Épicé", "Scharf"],
-    tag_fav:      ["House favourite", "Coup de cœur", "Hausfavorit"],
+    tag_fav:      ["Fan favourite", "Coup de cœur", "Beliebt"],
 
     gal_eyebrow: ["Gallery", "Galerie", "Galerie"],
     gal_title:   ["A taste of the ranch", "Un avant-goût du ranch", "Ein Vorgeschmack auf die Ranch"],
-    g1: ["The Outlaw burger", "Le burger Outlaw", "Der Outlaw-Burger"],
-    g2: ["Crispy wings", "Ailes croustillantes", "Knusprige Wings"],
-    g3: ["Cold beer", "Bière bien fraîche", "Eiskaltes Bier"],
-    g4: ["Made fresh", "Préparé frais", "Frisch zubereitet"],
-    g5: ["The saloon", "Le saloon", "Der Saloon"],
-    g6: ["Big plates, big smiles", "Grandes assiettes, grands sourires", "Große Teller, breites Grinsen"],
-    g7: ["Dessert time", "L'heure du dessert", "Zeit für Dessert"],
-    g8: ["Good company", "Bonne compagnie", "Gute Gesellschaft"],
     lb_close: ["Close", "Fermer", "Schließen"],
 
     visit_eyebrow: ["Visit us", "Venez nous voir", "Besuchen Sie uns"],
@@ -187,7 +147,7 @@ window.DALTON = {
     btn_call:      ["Call us", "Appeler", "Anrufen"],
     btn_dir:       ["Get directions", "Itinéraire", "Route planen"],
     btn_mail:      ["Email us", "Écrire", "E-Mail senden"],
-    map_title:     ["Map", "Carte", "Karte"],
+    btn_order:     ["Order on Uber Eats", "Commander sur Uber Eats", "Bei Uber Eats bestellen"],
     footer_rights: ["All rights reserved.", "Tous droits réservés.", "Alle Rechte vorbehalten."],
     footer_top:    ["Back to top", "Haut de page", "Nach oben"]
   }

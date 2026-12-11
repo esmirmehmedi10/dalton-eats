@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var D = window.DALTON, S = D.SITE, T = D.I18N;
+  var D = window.DALTON, S = D.SITE, T = D.I18N, PH = D.PHOTOS || { menu: [], gallery: 0 };
   var LANGS = ["en", "fr", "de"];
   var lang = "en";
   var activeCat = D.MENU[0].c;
@@ -38,13 +38,11 @@
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
     $$("[data-i18n-label]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-label"))); });
-    $$(".lang button").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
-    });
+    $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
     var desc = {
-      en: "Dalton Eat's: burgers, sandwiches and wraps with a Wild West attitude. Menu, photos, opening hours and directions.",
-      fr: "Dalton Eat's : burgers, sandwichs et wraps avec l'esprit Far West. Carte, photos, horaires et accès.",
-      de: "Dalton Eat's: Burger, Sandwiches und Wraps mit Wildwest-Attitüde. Speisekarte, Fotos, Öffnungszeiten und Anfahrt."
+      en: "Dalton Eat's in Esch-sur-Alzette: halal smash burgers, Philly's, crousty rice and sharing boxes. Menu, opening hours and directions.",
+      fr: "Dalton Eat's à Esch-sur-Alzette : smash burgers halal, Philly's, riz crousty et box à partager. Carte, horaires et accès.",
+      de: "Dalton Eat's in Esch-sur-Alzette: Halal Smash Burger, Philly's, Crousty Reis und Sharing-Boxen. Karte, Öffnungszeiten und Anfahrt."
     };
     var m = $('meta[name="description"]'); if (m) m.setAttribute("content", desc[lang]);
     document.title = "Dalton Eat's | " + t("hero_kicker");
@@ -56,8 +54,8 @@
     track.textContent = "";
     for (var copy = 0; copy < 2; copy++) {
       var group = el("div", "marquee-group");
-      group.setAttribute("aria-hidden", copy ? "true" : "false");
-      ["m1", "m2", "m3", "m4"].forEach(function (k) {
+      if (copy) group.setAttribute("aria-hidden", "true");
+      ["m1", "m2", "m3", "m4", "m5"].forEach(function (k) {
         group.appendChild(el("span", "", t(k)));
         group.appendChild(icon("i-star", "icon star"));
       });
@@ -66,6 +64,27 @@
   }
 
   /* ---------- menu ---------- */
+  function dishCard(it) {
+    var li = el("li", "dish");
+    if (PH.menu.indexOf(it.id) > -1) {
+      var img = el("img", "dish-photo");
+      img.src = "img/menu/" + it.id + ".jpg"; img.alt = it.n; img.loading = "lazy";
+      li.classList.add("has-photo"); li.appendChild(img);
+    }
+    var body = el("div", "dish-body");
+    var row = el("div", "dish-row");
+    row.appendChild(el("h3", "dish-name", it.n));
+    row.appendChild(el("span", "dish-price", money(it.p)));
+    body.appendChild(row);
+    if (it.d) body.appendChild(el("p", "dish-desc", it.d[LANGS.indexOf(lang)]));
+    if (it.t && it.t.length) {
+      var tags = el("div", "tags");
+      it.t.forEach(function (tg) { tags.appendChild(el("span", "tag tag-" + tg, t("tag_" + tg))); });
+      body.appendChild(tags);
+    }
+    li.appendChild(body);
+    return li;
+  }
   function buildMenu() {
     var tabs = $("#tabs"), panels = $("#panels");
     tabs.textContent = ""; panels.textContent = "";
@@ -84,23 +103,18 @@
       p.id = "panel-" + cat.c;
       p.setAttribute("role", "tabpanel");
       p.setAttribute("aria-labelledby", "tab-" + cat.c);
-      var ul = el("ul", "dishes");
-      cat.items.forEach(function (it) {
-        var li = el("li", "dish");
-        var row = el("div", "dish-row");
-        row.appendChild(el("h3", "dish-name", it.n));
-        row.appendChild(el("span", "dots"));
-        row.appendChild(el("span", "dish-price", money(it.p)));
-        li.appendChild(row);
-        li.appendChild(el("p", "dish-desc", it.d[LANGS.indexOf(lang)]));
-        if (it.t && it.t.length) {
-          var tags = el("div", "tags");
-          it.t.forEach(function (tg) { tags.appendChild(el("span", "tag tag-" + tg, t("tag_" + tg))); });
-          li.appendChild(tags);
-        }
-        ul.appendChild(li);
-      });
-      p.appendChild(ul);
+      if (cat.drinks) {
+        var wrap = el("div", "drinks");
+        wrap.appendChild(el("p", "drinks-note", t("drinks_note")));
+        var ul = el("ul", "chips");
+        cat.drinks.forEach(function (d) { ul.appendChild(el("li", "", d)); });
+        wrap.appendChild(ul);
+        p.appendChild(wrap);
+      } else {
+        var list = el("ul", "dishes");
+        cat.items.forEach(function (it) { list.appendChild(dishCard(it)); });
+        p.appendChild(list);
+      }
       panels.appendChild(p);
     });
   }
@@ -131,39 +145,23 @@
     });
   }
 
-  /* ---------- gallery ---------- */
-  var GAL_ICONS = ["i-burger", "i-ribs", "i-beer", "i-flame", "i-hat", "i-boot", "i-star", "i-cactus"];
+  /* ---------- gallery (only with photos) ---------- */
   function buildGallery() {
+    if (!PH.gallery) return;
     var grid = $("#gallery-grid");
-    for (var i = 1; i <= S.gallery; i++) {
-      (function (n) {
-        var fig = el("figure", "tile t" + n);
-        var ph = el("div", "tile-ph");
-        ph.appendChild(icon(GAL_ICONS[(n - 1) % GAL_ICONS.length], "icon"));
-        fig.appendChild(ph);
-        var cap = el("figcaption", "", "");
-        cap.setAttribute("data-i18n", "g" + n);
-        fig.appendChild(cap);
-        grid.appendChild(fig);
-        var img = new Image();
-        img.onload = function () {
-          img.alt = t("g" + n);
-          img.loading = "lazy";
-          fig.insertBefore(img, ph);
-          fig.classList.add("has-img");
-          fig.tabIndex = 0;
-          fig.setAttribute("role", "button");
-        };
-        img.src = "img/gallery/" + n + ".jpg";
-        function open() { if (fig.classList.contains("has-img")) openLightbox(img.src, t("g" + n)); }
-        fig.addEventListener("click", open);
-        fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-      })(i);
+    $("#gallery").hidden = false; $("#nav-gallery").hidden = false;
+    var visit = $("#visit"); visit.classList.remove("saw-cream"); visit.classList.add("saw-deep");
+    for (var i = 1; i <= PH.gallery; i++) {
+      var fig = el("figure", "tile");
+      var img = el("img"); img.src = "img/gallery/" + i + ".jpg"; img.alt = "Dalton Eat's"; img.loading = "lazy";
+      fig.appendChild(img);
+      (function (src) { fig.addEventListener("click", function () { openLightbox(src); }); })(img.src);
+      grid.appendChild(fig);
     }
   }
-  function openLightbox(src, alt) {
+  function openLightbox(src) {
     var dlg = $("#lightbox");
-    $("img", dlg).src = src; $("img", dlg).alt = alt;
+    $("img", dlg).src = src;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
   function initLightbox() {
@@ -210,39 +208,47 @@
   }
 
   function buildContact() {
-    $("#addr").innerHTML = "";
+    var addr = $("#addr"); addr.textContent = "";
     S.address.forEach(function (line, i) {
-      if (i) $("#addr").appendChild(document.createElement("br"));
-      $("#addr").appendChild(document.createTextNode(line));
+      if (i) addr.appendChild(document.createElement("br"));
+      addr.appendChild(document.createTextNode(line));
     });
-    var tel = $("#tel"); tel.textContent = S.phone; tel.href = "tel:" + S.phoneHref;
-    var mail = $("#mail"); mail.textContent = S.email; mail.href = "mailto:" + S.email;
-    $("#btn-call").href = "tel:" + S.phoneHref;
-    $("#btn-mail").href = "mailto:" + S.email;
+    var extra = $("#contact-extra");
+    if (S.phone) {
+      var p = el("p", "line"); p.appendChild(icon("i-phone"));
+      var a = el("a", "", S.phone); a.href = "tel:" + S.phoneHref; p.appendChild(a); extra.appendChild(p);
+      var c = $("#btn-call"); c.hidden = false; c.href = "tel:" + S.phoneHref;
+    }
+    if (S.email) {
+      var m = el("p", "line"); m.appendChild(icon("i-mail"));
+      var ma = el("a", "", S.email); ma.href = "mailto:" + S.email; m.appendChild(ma); extra.appendChild(m);
+      var b = $("#btn-mail"); b.hidden = false; b.href = "mailto:" + S.email;
+    }
     var q = encodeURIComponent(S.mapQuery);
     $("#btn-dir").href = "https://www.google.com/maps/search/?api=1&query=" + q;
-    $("#map").src = "https://maps.google.com/maps?q=" + q + "&z=15&output=embed";
+    $("#map").src = "https://maps.google.com/maps?q=" + q + "&z=16&output=embed";
+    $$(".order-link").forEach(function (a) { a.href = S.orderUrl; });
   }
 
   function jsonLd() {
     if (S.placeholder) return;
     var data = {
       "@context": "https://schema.org", "@type": "Restaurant", name: S.name,
-      servesCuisine: ["American", "Barbecue"], priceRange: "€€",
-      telephone: S.phone, email: S.email,
-      address: { "@type": "PostalAddress", streetAddress: S.address[0], addressLocality: S.address[1] },
+      servesCuisine: ["Burgers", "American", "Tex-Mex"], priceRange: "€€",
+      url: location.origin,
+      address: { "@type": "PostalAddress", streetAddress: S.address[0], addressLocality: "Esch-sur-Alzette", postalCode: "L-4210", addressCountry: "LU" },
       openingHoursSpecification: Object.keys(S.hours).filter(function (d) { return !S.hours[d].closed; }).map(function (d) {
         return { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d], opens: S.hours[d].open, closes: S.hours[d].close };
       })
     };
+    if (S.phone) data.telephone = S.phone;
+    if (S.email) data.email = S.email;
     var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(data);
     document.head.appendChild(s);
   }
 
   /* ---------- language ---------- */
-  function render() {
-    applyStatic(); buildMarquee(); buildMenu(); buildHours();
-  }
+  function render() { applyStatic(); buildMarquee(); buildMenu(); buildHours(); }
   function setLang(l) { lang = l; store("dalton-lang", l); render(); }
   function detectLang() {
     var saved = store("dalton-lang");
