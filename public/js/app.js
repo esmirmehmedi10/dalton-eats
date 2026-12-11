@@ -333,8 +333,7 @@
   function detectLang() {
     var saved = store("dalton-lang");
     if (saved && LANGS.indexOf(saved) > -1) return saved;
-    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0, 2).toLowerCase();
-    return LANGS.indexOf(nav) > -1 ? nav : "en";
+    return "fr"; // French by default; visitors can switch to English or German
   }
 
   /* ---------- page behaviour ---------- */
