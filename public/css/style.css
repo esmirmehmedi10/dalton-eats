@@ -277,3 +277,7 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .order-card.uber { background: #fff; }
 .order-card.uber .order-pill { background: #142328; color: #fff; }
 .order-card.wolt .order-pill { background: #fff; color: #0b6f86; }
+
+/* anchor jumps: leave room for the sticky header and the sticky menu tabs */
+#order { scroll-margin-top: 170px; }
+#visit, #menu { scroll-margin-top: 56px; }
