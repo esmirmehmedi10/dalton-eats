@@ -31,6 +31,43 @@ window.DALTON = {
   /* Photos. menu: list of item ids that have a file img/menu/<id>.jpg
      gallery: number of files img/gallery/1.jpg ... N.jpg (0 hides the gallery section) */
   PHOTOS: { menu: [], gallery: 0 },
+  /* Temporary: photos linked from the Wolt listing. Replace by files in img/menu/<id>.jpg + PHOTOS.menu */
+  REMOTE_PHOTOS: {
+    "sweet-rice": "https://imageproxy.wolt.com/assets/694bd07fd53021d6fc019da2",
+    "spicy-rice": "https://imageproxy.wolt.com/assets/694bda5c88a4d8a18718a23f",
+    "original-rice": "https://imageproxy.wolt.com/assets/694bd088d53021d6fc019da3",
+    "box-du-peuple": "https://imageproxy.wolt.com/assets/694bda6ca473d9384b5174c4",
+    "box-premium": "https://imageproxy.wolt.com/assets/694bda5888a4d8a18718a23d",
+    "daltons": "https://imageproxy.wolt.com/assets/694e765f65adaf436de192d9",
+    "smokey": "https://imageproxy.wolt.com/assets/694e7778946d6af9c193508c",
+    "chicin": "https://imageproxy.wolt.com/assets/694e764b3f46dc35e6efc419",
+    "chicin-supreme": "https://imageproxy.wolt.com/assets/694e760d2ad35e89cadbf7dd",
+    "veggie": "https://imageproxy.wolt.com/assets/694e76413f46dc35e6efc418",
+    "cheetos": "https://imageproxy.wolt.com/assets/6aaa9da13dafd31f4e882051",
+    "smash-creamy": "https://imageproxy.wolt.com/assets/694e7770946d6af9c193508a",
+    "winter-smash": "https://imageproxy.wolt.com/assets/694e777c946d6af9c193508d",
+    "original-philly": "https://imageproxy.wolt.com/assets/694e775b3f46dc35e6efc41e",
+    "dalton-philly": "https://imageproxy.wolt.com/assets/694e7647946d6af9c1935085",
+    "chicin-philly": "https://imageproxy.wolt.com/assets/694e761d2ad35e89cadbf7de",
+    "chicin-supreme-philly": "https://imageproxy.wolt.com/assets/694e764e946d6af9c1935086",
+    "veggie-philly": "https://imageproxy.wolt.com/assets/694e7780946d6af9c193508e",
+    "joe": "https://imageproxy.wolt.com/assets/694e77673f46dc35e6efc420",
+    "jack": "https://imageproxy.wolt.com/assets/694e7746946d6af9c1935089",
+    "william": "https://imageproxy.wolt.com/assets/694e774d3f46dc35e6efc41c",
+    "avrelle": "https://imageproxy.wolt.com/assets/694e7774946d6af9c193508b",
+    "tray-beef": "https://imageproxy.wolt.com/assets/694bdab0551d86bff8804e09",
+    "tray-chicken": "https://imageproxy.wolt.com/assets/694bdad6551d86bff8804e14",
+    "tray-veggie": "https://imageproxy.wolt.com/assets/694bdb2da473d9384b517515",
+    "salad-season": "https://imageproxy.wolt.com/assets/673dc9f0a12ddd4b5f468911",
+    "tenders-4": "https://imageproxy.wolt.com/assets/673dc9efa12ddd4b5f468909",
+    "chicken-donuts": "https://imageproxy.wolt.com/assets/673dc9efa12ddd4b5f46890c",
+    "smash-kids": "https://imageproxy.wolt.com/assets/6739fa107672b02cd07b9e98",
+    "tarte": "https://imageproxy.wolt.com/assets/6b0efa8b5cda7231e4fe6e1b",
+    "donuts": "https://imageproxy.wolt.com/assets/6739fa166160d2426a949067",
+    "cheesecake": "https://imageproxy.wolt.com/assets/6b0efb8b211b07bfd05fc104",
+    "shake-bueno": "https://imageproxy.wolt.com/assets/6a8ed769e896c0fee89fdb61",
+    "shake-speculoos": "https://imageproxy.wolt.com/assets/6739fa1a6160d2426a949068"
+  },
 
   /* Menu. id = photo file name, n = name, p = price (EUR), pm = price as a "menu" (with fries and a drink),
      d = [en, fr, de] description (optional), t = tags (fav, hot).

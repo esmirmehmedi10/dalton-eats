@@ -66,9 +66,12 @@
   /* ---------- menu ---------- */
   function dishCard(it) {
     var li = el("li", "dish");
-    if (PH.menu.indexOf(it.id) > -1) {
+    var src = PH.menu.indexOf(it.id) > -1 ? "img/menu/" + it.id + ".jpg" : (D.REMOTE_PHOTOS || {})[it.id];
+    if (src) {
       var img = el("img", "dish-photo");
-      img.src = "img/menu/" + it.id + ".jpg"; img.alt = it.n; img.loading = "lazy";
+      img.alt = it.n; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+      img.onerror = function () { img.remove(); li.classList.remove("has-photo"); };
+      img.src = src;
       li.classList.add("has-photo"); li.appendChild(img);
     }
     var body = el("div", "dish-body");
