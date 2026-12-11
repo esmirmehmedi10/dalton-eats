@@ -218,10 +218,10 @@
   var LOCS = S.locations, loc = 0;
   function L(v) { return Array.isArray(v) ? v[LANGS.indexOf(lang)] : v; }
   function activeSlot(h, min) {
-    for (var i = 0; h && !h.closed && i < h.length; i++) if (min >= toMin(h[i][0]) && min < toMin(h[i][1])) return h[i];
+    for (var i = 0; h && !h.closed && i < h.length; i++) if (min >= toMin(h[i][0]) && min < (toMin(h[i][1]) || 1440)) return h[i];
     return null;
   }
-  function fmtSlots(h) { return !h || h.closed ? t("closed_day") : h.map(function (s) { return s[0] + " – " + s[1]; }).join(", "); }
+  function fmtSlots(h) { return !h || h.closed ? t("closed_day") : h.map(function (s) { return s[0] + "–" + s[1]; }).join(", "); }
 
   function buildHours() {
     var ul = $("#hours"); ul.textContent = "";

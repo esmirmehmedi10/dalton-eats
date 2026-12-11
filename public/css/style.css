@@ -202,7 +202,7 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .hours li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .7rem; border-bottom: 1px dashed rgba(56, 23, 18, .25); }
 .hours li:last-child { border-bottom: 0; }
 .hours .day { text-transform: capitalize; }
-.hours .time { font-variant-numeric: tabular-nums; }
+.hours .time { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: clamp(.82rem, 3.7vw, 1rem); }
 .hours li.today { background: var(--tan); border-radius: 10px; font-weight: 700; border-bottom-color: transparent; }
 .line { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: .6rem; }
 .line .icon { color: var(--pink); margin-top: .2em; }
