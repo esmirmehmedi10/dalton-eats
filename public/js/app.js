@@ -3,7 +3,10 @@
   var D = window.DALTON, S = D.SITE, T = D.I18N, PH = D.PHOTOS || { menu: [], gallery: 0 };
   var LANGS = ["en", "fr", "de"];
   var lang = "en";
-  var activeCat = D.MENU[0].c;
+  var menuKey = store("dalton-menu");
+  if (!menuKey || !D.MENUS[menuKey]) menuKey = D.SITE.locations[0].id;
+  function curMenu() { return D.MENUS[menuKey]; }
+  var activeCat = curMenu()[0].c;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -94,7 +97,19 @@
   function buildMenu() {
     var tabs = $("#tabs"), panels = $("#panels");
     tabs.textContent = ""; panels.textContent = "";
-    D.MENU.forEach(function (cat) {
+    if (!curMenu().some(function (c) { return c.c === activeCat; })) activeCat = curMenu()[0].c;
+    var sw = $("#menu-switch"); sw.textContent = "";
+    sw.appendChild(el("span", "menu-switch-label", t("menu_for")));
+    var grp = el("div", "menu-switch-btns");
+    D.SITE.locations.forEach(function (l) {
+      var on = l.id === menuKey;
+      var b = el("button", "loc-tab" + (on ? " active" : ""), L(l.name)); b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", function () { if (menuKey === l.id) return; menuKey = l.id; store("dalton-menu", l.id); buildMenu(); });
+      grp.appendChild(b);
+    });
+    sw.appendChild(grp);
+    curMenu().forEach(function (cat) {
       var on = cat.c === activeCat;
       var b = el("button", "tab" + (on ? " active" : ""), t("cat_" + cat.c));
       b.type = "button"; b.id = "tab-" + cat.c;
@@ -152,7 +167,7 @@
     });
     tabs.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      var list = D.MENU.map(function (c) { return c.c; });
+      var list = curMenu().map(function (c) { return c.c; });
       var i = list.indexOf(activeCat);
       i = (i + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length;
       selectCat(list[i], true);

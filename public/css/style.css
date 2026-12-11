@@ -258,3 +258,9 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .order-buttons .btn small { font-size: .72rem; font-weight: 500; letter-spacing: .04em; text-transform: none; opacity: .85; }
 .btn.alt { background: var(--cream); color: var(--choc); }
 @media (max-width: 520px) { .order-buttons { width: 100%; } .order-buttons .btn { flex: 1 1 100%; } }
+
+/* menu branch switch */
+.menu-switch { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin: 0 0 1.4rem; }
+.menu-switch-label { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-d, var(--pink)); }
+.menu-switch-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.menu-switch .loc-tab { font-size: .92rem; padding: .6rem 1rem; }
