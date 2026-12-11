@@ -317,3 +317,5 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .rewards li { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem; border-radius: 16px; background: rgba(255, 244, 228, .08); border: 2px solid rgba(255, 244, 228, .18); text-align: left; }
 .rewards li b { flex: none; min-width: 4.6rem; text-align: center; font-family: var(--f-display); font-weight: 400; font-size: 1.15rem; padding: .25rem .6rem .3rem; border-radius: 999px; background: var(--pink); color: #fff; }
 .rewards li.got { border-color: var(--pink); background: rgba(207, 49, 136, .18); }
+
+.pts-demo{display:inline-block;margin:0 0 .6rem;padding:.25rem .7rem;border-radius:99px;background:var(--choc);color:var(--cream);font-size:.78rem;font-weight:700}

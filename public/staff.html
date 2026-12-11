@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Staff · Dalton Eat's points</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="css/style.css?v=20261211t">
+<link rel="stylesheet" href="css/style.css?v=20261211u">
 <style>
   body { background: var(--deep); padding: 1.2rem 1rem 4rem; }
   .wrap { max-width: 520px; margin: 0 auto; }
@@ -103,7 +103,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var token = null, cur = null;
   try { token = sessionStorage.getItem("dalton-staff"); } catch (e) {}
-  var REWARDS = [[50, "Drink"], [100, "Burger"], [200, "Full menu"]];
+  var REWARDS = [[50, "Dessert"], [70, "Tacos"], [100, "Box du Peuple"], [200, "Barber"], [400, "Gift card 30€"]];
   var ERR = { wrong_pin: "Wrong PIN.", too_many: "Too many tries. Wait a few minutes.", unauthorized: "Session expired, log in again.", bad_phone: "Invalid phone number.", bad_name: "Please enter a name.", exists: "This customer already exists.", bad_amount: "Invalid amount.", not_found: "Customer not found.", not_enough: "Not enough points.", bad_pin: "New PIN must be 6–12 digits." };
 
   function msg(el, text, ok) { el.hidden = !text; el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); }

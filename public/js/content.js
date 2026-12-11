@@ -13,10 +13,17 @@ window.DALTON = {
     timezone: "Europe/Luxembourg",
     // Loyalty programme: 1 point per EUR spent (set in functions/_shared.js). Rewards shown on the page:
     rewards: [
-      { pts: 50,  t: ["a free drink", "une boisson offerte", "ein Gratisgetränk"] },
-      { pts: 100, t: ["a free burger", "un burger offert", "einen Gratis-Burger"] },
-      { pts: 200, t: ["a free full menu", "un menu complet offert", "ein komplettes Menü gratis"] }
+      { pts: 50,  t: ["a free dessert", "un dessert offert", "ein Gratis-Dessert"] },
+      { pts: 70,  t: ["a free tacos", "un tacos offert", "einen Gratis-Tacos"] },
+      { pts: 100, t: ["a free Box du Peuple", "un Box du Peuple offert", "eine Gratis Box du Peuple"] },
+      { pts: 200, t: ["a free haircut at Vintage Barber Shop", "une coupe offerte chez Vintage Barber Shop", "einen Gratis-Haarschnitt bei Vintage Barber Shop"] },
+      { pts: 400, t: ["a €30 gift card at Yasmine Beauty", "une carte cadeau de 30 € chez Yasmine Beauty", "eine 30-€-Geschenkkarte bei Yasmine Beauty"] },
+      { pts: 500, t: ["a new partner reward (coming soon)", "une nouvelle collaboration (bientôt)", "eine neue Partner-Prämie (bald)"] },
+      { pts: 600, t: ["a new partner reward (coming soon)", "une nouvelle collaboration (bientôt)", "eine neue Partner-Prämie (bald)"] },
+      { pts: 700, t: ["a new partner reward (coming soon)", "une nouvelle collaboration (bientôt)", "eine neue Partner-Prämie (bald)"] }
     ],
+    // true = "My points" shows example points (not real). Set to false once it is linked to the real points system.
+    pointsDemo: true,
     // Where to order online (shown on every Order button)
     orders: [
       { label: "Wolt", cls: "wolt", links: [
@@ -262,6 +269,7 @@ window.DALTON = {
     pts_badphone:["Please enter a valid phone number.", "Veuillez saisir un numéro de téléphone valide.", "Bitte geben Sie eine gültige Telefonnummer ein."],
     pts_error:   ["Something went wrong. Please try again.", "Une erreur est survenue. Veuillez réessayer.", "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."],
     pts_toomany: ["Too many tries. Please wait a few minutes.", "Trop d'essais. Patientez quelques minutes.", "Zu viele Versuche. Bitte warten Sie einige Minuten."],
+    pts_demo:    ["Preview: example points, not your real balance yet.", "Aperçu : points d'exemple, pas encore votre solde réel.", "Vorschau: Beispielpunkte, noch nicht Ihr echter Stand."],
     pts_rewards: ["Rewards", "Récompenses", "Prämien"],
     pts_unit:    ["points", "points", "Punkte"],
     pts_privacy: ["Your number is only used for the loyalty programme.", "Votre numéro n'est utilisé que pour le programme de fidélité.", "Ihre Nummer wird nur für das Treueprogramm verwendet."],

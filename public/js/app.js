@@ -399,6 +399,7 @@
     var box = $("#pts-result"); box.hidden = false; box.textContent = ""; box.className = "pts-result";
     if (err) { box.classList.add("error"); box.textContent = t(err); return; }
     if (!data.found) { box.classList.add("error"); box.textContent = t("pts_notfound"); return; }
+    if (data.demo) box.appendChild(el("div", "pts-demo", t("pts_demo")));
     box.appendChild(el("div", "pts-hello", fmt(t("pts_welcome"), { n: data.name })));
     var c = el("div", "pts-count");
     if (data.points === 1) c.textContent = t("pts_have1");
@@ -414,12 +415,19 @@
     if (can) box.appendChild(el("p", "pts-hint", fmt(t("pts_can"), { r: L(can.t) })));
     if (next) box.appendChild(el("p", "pts-hint", fmt(t("pts_next"), { d: next.pts - data.points, r: L(next.t) })));
   }
+  /* Example data (until the real points system is connected): same number, same result */
+  function demoPoints(phone) {
+    var h = 0; for (var i = 0; i < phone.length; i++) h = (h * 31 + phone.charCodeAt(i)) >>> 0;
+    var names = ["Karim", "Sofia", "Lucas", "Amira", "Noah", "Lina", "Yanis", "Mia"];
+    return { found: true, demo: true, name: names[h % names.length], points: 20 + (h >>> 3) % 300 };
+  }
   function initPoints() {
     var form = $("#pts-form"); if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var phone = normalizePhone($("#pts-cc").value, $("#pts-number").value);
       if (!/^\+\d{8,15}$/.test(phone)) { lastPts = null; showPts(null, "pts_badphone"); buildRewards(); return; }
+      if (S.pointsDemo) { lastPts = demoPoints(phone); showPts(lastPts); buildRewards(); return; }
       var btn = $("#pts-btn"); btn.disabled = true;
       fetch("/api/points", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ phone: phone }) })
         .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); })
