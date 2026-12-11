@@ -280,10 +280,13 @@
   }
   function initReveal() {
     var items = $$(".reveal");
+    var showAll = function () { items.forEach(function (i) { i.classList.add("in"); }); };
+    setTimeout(showAll, 2500);
     if (!("IntersectionObserver" in window)) { items.forEach(function (i) { i.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
+    document.documentElement.classList.add("reveal-on");
     items.forEach(function (i) { io.observe(i); });
   }
 
