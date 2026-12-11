@@ -257,8 +257,8 @@
     host.textContent = "";
     S.orders.forEach(function (o) {
       var card = el("div", "order-card " + o.cls);
-      var br = el("span", "order-brand");
-      if (o.cls === "uber") { br.appendChild(document.createTextNode("Uber ")); br.appendChild(el("b", "", "Eats")); } else br.textContent = o.label;
+      var br = el("img", "order-logo");
+      br.src = "img/" + (o.cls === "uber" ? "ubereats" : "wolt") + "-logo.png"; br.alt = o.label;
       card.appendChild(br);
       var row = el("div", "order-links");
       o.links.forEach(function (lk) {

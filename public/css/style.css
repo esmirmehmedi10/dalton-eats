@@ -271,3 +271,9 @@ h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
 .order-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .order-pill { display: inline-block; font-weight: 700; font-size: .85rem; padding: .5rem .95rem; border-radius: 999px; text-decoration: none; background: rgba(255, 255, 255, .95); color: #0b0b0b; transition: transform .15s; }
 .order-pill:hover { transform: translateY(-2px); }
+
+.order-logo { height: 46px; width: auto; max-width: 80%; display: block; }
+.order-card.wolt { background: #00c2e8; }
+.order-card.uber { background: #fff; }
+.order-card.uber .order-pill { background: #142328; color: #fff; }
+.order-card.wolt .order-pill { background: #fff; color: #0b6f86; }
