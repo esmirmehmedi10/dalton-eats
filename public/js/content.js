@@ -276,7 +276,7 @@ window.DALTON = {
     nav_order:   ["Order", "Commander", "Bestellen"],
     nav_toggle:  ["Open menu", "Ouvrir le menu", "Menü öffnen"],
 
-    hero_halal:  ["100% Halal", "100 % Halal", "100 % Halal"],
+    hero_halal:  ["100% Halal", "100% Halal", "100% Halal"],
     hero_kicker: ["Western-style kitchen", "Cuisine à l'ambiance western", "Küche mit Western-Flair"],
     hero_t1:     ["Big flavours.", "De grosses saveurs.", "Große Aromen."],
     hero_t2:     ["Wild attitude.", "Esprit sauvage.", "Wilde Attitüde."],
@@ -286,7 +286,7 @@ window.DALTON = {
     cta_order:   ["Order online", "Commander en ligne", "Online bestellen"],
     cta_menu:    ["See the menu", "Voir la carte", "Zur Speisekarte"],
 
-    m1: ["100% Halal", "100 % Halal", "100 % Halal"],
+    m1: ["100% Halal", "100% Halal", "100% Halal"],
     m2: ["Smash burgers", "Smash burgers", "Smash Burger"],
     m3: ["Philly's", "Philly's", "Philly's"],
     m4: ["Crousty rice", "Riz crousty", "Crousty Reis"],
