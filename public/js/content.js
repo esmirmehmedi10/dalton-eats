@@ -273,7 +273,7 @@ window.DALTON = {
     menu_eyebrow: ["The menu", "La carte", "Die Karte"],
     menu_title:   ["Grub worth riding for", "Des plats pour lesquels on chevauche", "Essen, für das man reitet"],
     menu_note:    ["Prices in euros. Please ask our team about allergens.", "Prix en euros. Demandez à notre équipe pour les allergènes.", "Preise in Euro. Bitte fragen Sie unser Team nach Allergenen."],
-    menu_more:    ["Full menu and delivery", "Carte complète et livraison", "Komplette Karte und Lieferung"],
+    menu_more:    ["Hungry? Order online", "Une petite faim ? Commandez en ligne", "Hunger? Jetzt online bestellen"],
     cat_rice:     ["Crousty Rice", "Riz Crousty", "Crousty Reis"],
     cat_boxes:    ["Boxes", "Box", "Boxen"],
     cat_burgers:  ["Burgers", "Burgers", "Burger"],
