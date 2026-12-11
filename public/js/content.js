@@ -67,23 +67,23 @@ window.DALTON = {
         "Steak végétal, avocat, tomate et mayo chipotle.",
         "Pflanzliches Patty, Avocado, Tomate und Chipotle-Mayo."] }
     ]},
-    { c: "smoker", items: [
-      { n: "Baby Back Ribs", p: 21, t: ["fav"], d: [
-        "Half rack, smoked for hours and glazed with house BBQ sauce.",
-        "Demi-rack fumé pendant des heures, nappé de sauce BBQ maison.",
-        "Halbes Rack, stundenlang geräuchert, mit hausgemachter BBQ-Sauce."] },
-      { n: "Beef Brisket Plate", p: 22, t: [], d: [
-        "Sliced brisket, pickles, onions and bread.",
-        "Poitrine de bœuf tranchée, cornichons, oignons et pain.",
-        "Geschnittene Rinderbrust, Gurken, Zwiebeln und Brot."] },
-      { n: "Smoked Half Chicken", p: 17.5, t: [], d: [
-        "Juicy half chicken with a smoky dry rub.",
-        "Demi-poulet juteux, mélange d'épices fumées.",
-        "Saftiges halbes Hähnchen mit rauchiger Gewürzkruste."] },
-      { n: "Outlaw Platter for Two", p: 42, t: ["fav"], d: [
-        "Ribs, brisket, pulled pork and two sides, made for sharing.",
-        "Ribs, poitrine, effiloché de porc et deux accompagnements à partager.",
-        "Rippchen, Brisket, Pulled Pork und zwei Beilagen zum Teilen."] }
+    { c: "wraps", items: [
+      { n: "The Baguette", p: 8.5, t: [], d: [
+        "Crusty baguette with ham, cheese, rocket, red onion and tomato.",
+        "Baguette croustillante, jambon, fromage, roquette, oignon rouge et tomate.",
+        "Knuspriges Baguette mit Schinken, Käse, Rucola, roten Zwiebeln und Tomate."] },
+      { n: "Crispy Chicken Sandwich", p: 9.5, t: ["fav"], d: [
+        "Crispy chicken, lettuce, tomato, pickles and house sauce.",
+        "Poulet croustillant, salade, tomate, cornichons et sauce maison.",
+        "Knuspriges Hähnchen, Salat, Tomate, Gurken und Haussauce."] },
+      { n: "Grilled Wrap", p: 8.5, t: [], d: [
+        "Warm grilled wrap with seasoned meat, fries, salad and garlic sauce.",
+        "Wrap grillé avec viande épicée, frites, salade et sauce à l'ail.",
+        "Warmer gegrillter Wrap mit gewürztem Fleisch, Pommes, Salat und Knoblauchsauce."] },
+      { n: "Wings & Salad Box", p: 12, t: ["hot"], d: [
+        "Crispy chicken wings on a fresh salad with avocado and tomato.",
+        "Ailes de poulet croustillantes sur salade fraîche, avocat et tomate.",
+        "Knusprige Hähnchenflügel auf frischem Salat mit Avocado und Tomate."] }
     ]},
     { c: "sides", items: [
       { n: "Fries", p: 4.5, t: ["veg"], d: [
@@ -124,10 +124,10 @@ window.DALTON = {
     nav_visit:   ["Visit", "Venir", "Besuch"],
     nav_toggle:  ["Open menu", "Ouvrir le menu", "Menü öffnen"],
 
-    hero_kicker: ["Saloon-style kitchen", "Cuisine façon saloon", "Küche im Saloon-Stil"],
-    hero_lead:   ["Slow-smoked meat, juicy burgers and cold drinks, served with a pinch of Wild West attitude.",
-                  "Viandes fumées lentement, burgers juteux et boissons bien fraîches, servis avec une pincée d'esprit Far West.",
-                  "Langsam geräuchertes Fleisch, saftige Burger und kalte Getränke, serviert mit einer Prise Wildwest-Attitüde."],
+    hero_kicker: ["Burgers, sandwiches & wraps", "Burgers, sandwichs & wraps", "Burger, Sandwiches & Wraps"],
+    hero_lead:   ["Big flavours, generous portions and a pinch of Wild West attitude. Made fresh, served fast.",
+                  "De grosses saveurs, des portions généreuses et une pincée d'esprit Far West. Préparé frais, servi vite.",
+                  "Große Aromen, großzügige Portionen und eine Prise Wildwest-Attitüde. Frisch zubereitet, schnell serviert."],
     cta_menu:    ["See the menu", "Voir la carte", "Zur Speisekarte"],
     cta_visit:   ["Find us", "Nous trouver", "So finden Sie uns"],
     wanted_1:    ["Wanted", "Recherchés", "Gesucht"],
@@ -135,17 +135,17 @@ window.DALTON = {
     wanted_3:    ["Reward: one unforgettable meal", "Récompense : un repas inoubliable", "Belohnung: ein unvergessliches Essen"],
 
     m1: ["Burgers", "Burgers", "Burger"],
-    m2: ["Smoked meats", "Viandes fumées", "Geräuchertes"],
-    m3: ["Cold drinks", "Boissons fraîches", "Kalte Getränke"],
-    m4: ["Good company", "Bonne compagnie", "Gute Gesellschaft"],
+    m2: ["Sandwiches", "Sandwichs", "Sandwiches"],
+    m3: ["Wraps", "Wraps", "Wraps"],
+    m4: ["Crispy wings", "Ailes croustillantes", "Knusprige Wings"],
 
     about_eyebrow: ["Our story", "Notre esprit", "Unser Spirit"],
     about_title:   ["Pull up a chair, partner.", "Prenez place, partenaire.", "Setzt euch, Partner."],
-    about_text:    ["Dalton Eat's is where good food meets a little frontier mischief. Our meats spend hours in the smoker, our burgers are built to order and the drinks are always cold. Come hungry, leave happy.",
-                    "Chez Dalton Eat's, la bonne cuisine rencontre un brin de malice du Far West. Nos viandes passent des heures au fumoir, nos burgers sont préparés à la commande et les boissons sont toujours bien fraîches. Venez avec l'appétit, repartez le sourire aux lèvres.",
-                    "Bei Dalton Eat's trifft gutes Essen auf einen Hauch Pioniergeist. Unser Fleisch verbringt Stunden im Smoker, unsere Burger entstehen auf Bestellung und die Getränke sind immer eiskalt. Kommt hungrig, geht glücklich."],
-    f1t: ["Smoked low & slow", "Fumé lentement", "Langsam geräuchert"],
-    f1d: ["Hours in the smoker for tender, flavour-packed meat.", "Des heures au fumoir pour une viande tendre et pleine de saveur.", "Stundenlang im Smoker für zartes, aromatisches Fleisch."],
+    about_text:    ["Dalton Eat's is where good food meets a little frontier mischief. Our burgers are built to order, our sandwiches and wraps are packed generously, and everything is made fresh. Come hungry, leave happy.",
+                    "Chez Dalton Eat's, la bonne cuisine rencontre un brin de malice du Far West. Nos burgers sont préparés à la commande, nos sandwichs et wraps sont généreusement garnis et tout est fait frais. Venez avec l'appétit, repartez le sourire aux lèvres.",
+                    "Bei Dalton Eat's trifft gutes Essen auf einen Hauch Pioniergeist. Unsere Burger entstehen auf Bestellung, Sandwiches und Wraps sind großzügig belegt und alles ist frisch zubereitet. Kommt hungrig, geht glücklich."],
+    f1t: ["Made fresh", "Préparé frais", "Frisch zubereitet"],
+    f1d: ["Fresh ingredients, prepared when you order.", "Des produits frais, préparés à la commande.", "Frische Zutaten, zubereitet auf Bestellung."],
     f2t: ["Burgers to order", "Burgers à la commande", "Burger auf Bestellung"],
     f2d: ["Juicy, stacked high and grilled when you order.", "Juteux, bien garnis et grillés au moment de la commande.", "Saftig, hoch gestapelt und frisch gegrillt."],
     f3t: ["Saloon spirit", "Esprit saloon", "Saloon-Spirit"],
@@ -156,7 +156,7 @@ window.DALTON = {
     menu_note:    ["Prices in euros. Please ask our team about allergens.", "Prix en euros. Demandez à notre équipe pour les allergènes.", "Preise in Euro. Bitte fragen Sie unser Team nach Allergenen."],
     cat_starters: ["Starters", "Entrées", "Vorspeisen"],
     cat_burgers:  ["Burgers", "Burgers", "Burger"],
-    cat_smoker:   ["From the smoker", "Du fumoir", "Aus dem Smoker"],
+    cat_wraps:    ["Sandwiches & wraps", "Sandwichs & wraps", "Sandwiches & Wraps"],
     cat_sides:    ["Sides", "Accompagnements", "Beilagen"],
     cat_desserts: ["Desserts", "Desserts", "Desserts"],
     cat_drinks:   ["Drinks", "Boissons", "Getränke"],
@@ -167,9 +167,9 @@ window.DALTON = {
     gal_eyebrow: ["Gallery", "Galerie", "Galerie"],
     gal_title:   ["A taste of the ranch", "Un avant-goût du ranch", "Ein Vorgeschmack auf die Ranch"],
     g1: ["The Outlaw burger", "Le burger Outlaw", "Der Outlaw-Burger"],
-    g2: ["Smoked ribs", "Ribs fumées", "Geräucherte Rippchen"],
+    g2: ["Crispy wings", "Ailes croustillantes", "Knusprige Wings"],
     g3: ["Cold beer", "Bière bien fraîche", "Eiskaltes Bier"],
-    g4: ["Fresh from the grill", "Tout droit du gril", "Frisch vom Grill"],
+    g4: ["Made fresh", "Préparé frais", "Frisch zubereitet"],
     g5: ["The saloon", "Le saloon", "Der Saloon"],
     g6: ["Big plates, big smiles", "Grandes assiettes, grands sourires", "Große Teller, breites Grinsen"],
     g7: ["Dessert time", "L'heure du dessert", "Zeit für Dessert"],

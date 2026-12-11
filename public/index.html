@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dalton Eat's | Saloon-style kitchen</title>
-<meta name="claude:search" content="Website for Dalton Eat's, a Wild West themed restaurant. Scroll through a sunset desert hero, a tabbed menu with prices, a photo gallery and opening hours with a live open or closed status. Switch between French, English and German. Dark leather, rust red, gold and sand colours; saloon, western, BBQ and burger restaurant look.">
-<meta name="description" content="Dalton Eat's: slow-smoked meats, burgers and cold drinks with a Wild West attitude. Menu, photos, opening hours and directions.">
+<meta name="claude:search" content="Website for Dalton Eat's, a Wild West themed burger, sandwich and wrap restaurant. Scroll through a sunset desert hero, a tabbed menu with prices, a photo gallery and opening hours with a live open or closed status. Switch between French, English and German. Dark leather, rust red, gold and sand colours; saloon, western, BBQ and burger restaurant look.">
+<meta name="description" content="Dalton Eat's: burgers, sandwiches and wraps with a Wild West attitude. Menu, photos, opening hours and directions.">
 <meta name="theme-color" content="#17110c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dalton Eat's | Saloon-style kitchen">
-<meta property="og:description" content="Slow-smoked meats, burgers and cold drinks with a Wild West attitude.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:description" content="Burgers, sandwiches and wraps with a Wild West attitude.">
+<meta property="og:image" content="https://dalton-eats.pages.dev/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600;700&family=Rye&display=swap" rel="stylesheet">
@@ -42,8 +45,7 @@
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="#top" aria-label="Dalton Eat's">
-      <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
-      <span>Dalton Eat's</span>
+      <img src="img/logo.svg" alt="Dalton Eat's" width="52" height="52">
     </a>
     <nav class="nav" id="nav">
       <a href="#menu" data-i18n="nav_menu">Menu</a>
@@ -108,8 +110,9 @@
   <div class="tumble" aria-hidden="true"><svg><use href="#i-tumble"/></svg></div>
 
   <div class="container hero-inner">
-    <p class="kicker" data-i18n="hero_kicker">Saloon-style kitchen</p>
-    <h1><span>Dalton</span> <span>Eat's</span></h1>
+    <h1 class="sr-only">Dalton Eat's</h1>
+    <img class="hero-logo" src="img/logo-mark.svg" alt="Dalton Eat's" width="360" height="360" fetchpriority="high">
+    <p class="kicker" data-i18n="hero_kicker">Burgers, sandwiches &amp; wraps</p>
     <p class="lead" data-i18n="hero_lead">Slow-smoked meat, juicy burgers and cold drinks, served with a pinch of Wild West attitude.</p>
     <div class="cta">
       <a class="btn" href="#menu" data-i18n="cta_menu">See the menu</a>
@@ -138,7 +141,7 @@
     <div class="features">
       <article class="feature reveal">
         <svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>
-        <h3 data-i18n="f1t">Smoked low &amp; slow</h3>
+        <h3 data-i18n="f1t">Made fresh</h3>
         <p data-i18n="f1d"></p>
       </article>
       <article class="feature reveal">
@@ -217,7 +220,7 @@
 
 <footer class="site-footer saw saw-paper">
   <div class="container foot">
-    <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Dalton Eat's</span></div>
+    <div class="brand"><img src="img/logo.svg" alt="" width="72" height="72"><span>Dalton Eat's</span></div>
     <p>&copy; <span id="year">2026</span> Dalton Eat's. <span data-i18n="footer_rights">All rights reserved.</span></p>
     <a href="#top" data-i18n="footer_top">Back to top</a>
   </div>

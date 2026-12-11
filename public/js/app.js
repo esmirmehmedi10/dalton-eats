@@ -42,9 +42,9 @@
       b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
     });
     var desc = {
-      en: "Dalton Eat's: slow-smoked meats, burgers and cold drinks with a Wild West attitude. Menu, photos, opening hours and directions.",
-      fr: "Dalton Eat's : viandes fumées, burgers et boissons fraîches avec l'esprit Far West. Carte, photos, horaires et accès.",
-      de: "Dalton Eat's: langsam geräuchertes Fleisch, Burger und kalte Getränke mit Wildwest-Attitüde. Speisekarte, Fotos, Öffnungszeiten und Anfahrt."
+      en: "Dalton Eat's: burgers, sandwiches and wraps with a Wild West attitude. Menu, photos, opening hours and directions.",
+      fr: "Dalton Eat's : burgers, sandwichs et wraps avec l'esprit Far West. Carte, photos, horaires et accès.",
+      de: "Dalton Eat's: Burger, Sandwiches und Wraps mit Wildwest-Attitüde. Speisekarte, Fotos, Öffnungszeiten und Anfahrt."
     };
     var m = $('meta[name="description"]'); if (m) m.setAttribute("content", desc[lang]);
     document.title = "Dalton Eat's | " + t("hero_kicker");
