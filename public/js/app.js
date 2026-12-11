@@ -246,7 +246,7 @@
   function mapUrl(q) { return "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=16&output=embed"; }
   function setLoc(i) {
     loc = i;
-    $$(".loc-tab").forEach(function (b, k) { b.classList.toggle("active", k === i); b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    $$("#loc-tabs .loc-tab").forEach(function (b, k) { b.classList.toggle("active", k === i); b.setAttribute("aria-selected", k === i ? "true" : "false"); });
     $$(".location").forEach(function (b, k) { b.classList.toggle("active", k === i); });
     var src = mapUrl(LOCS[i].mapQuery);
     if ($("#map").getAttribute("src") !== src) $("#map").src = src;
