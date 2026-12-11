@@ -238,7 +238,7 @@ window.DALTON = {
     skip:        ["Skip to content", "Aller au contenu", "Zum Inhalt springen"],
     nav_menu:    ["Menu", "La carte", "Speisekarte"],
     nav_gallery: ["Gallery", "Galerie", "Galerie"],
-    nav_visit:   ["Visit", "Venir", "Besuch"],
+    nav_visit:   ["Visit us", "Venez nous voir", "Besuchen Sie uns"],
     nav_order:   ["Order", "Commander", "Bestellen"],
     nav_toggle:  ["Open menu", "Ouvrir le menu", "Menü öffnen"],
 
