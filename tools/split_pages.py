@@ -32,7 +32,7 @@ def add_band(html):
 
 hero = hero.replace('href="#menu"', 'href="/menu"')
 pages = {
-  "index.html":  ("Dalton Eat's | Cuisine western halal à Esch-sur-Alzette", "/", hero + marquee + add_band(about)),
+  "index.html":  ("Dalton Eat's | Cuisine western halal", "/", hero + marquee + add_band(about)),
   "menu.html":   ("La carte | Dalton Eat's", "/menu", menu),
   "points.html": ("Mes points | Dalton Eat's", "/points", add_band(points)),
   "visit.html":  ("Venez nous voir | Dalton Eat's", "/visit", add_band(visit)),

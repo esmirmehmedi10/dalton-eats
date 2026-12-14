@@ -43,9 +43,9 @@
     $$("[data-i18n-label]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-label"))); });
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
     var desc = {
-      en: "Dalton Eat's in Esch-sur-Alzette: halal smash burgers, Philly's, crousty rice and sharing boxes. Menu, opening hours and directions.",
-      fr: "Dalton Eat's à Esch-sur-Alzette : smash burgers halal, Philly's, riz crousty et box à partager. Carte, horaires et accès.",
-      de: "Dalton Eat's in Esch-sur-Alzette: Halal Smash Burger, Philly's, Crousty Reis und Sharing-Boxen. Karte, Öffnungszeiten und Anfahrt."
+      en: "Dalton Eat's in Esch-sur-Alzette and Luxembourg City: halal smash burgers, Philly's, crousty rice and sharing boxes. Menu, opening hours and directions.",
+      fr: "Dalton Eat's à Esch-sur-Alzette et Luxembourg-Ville : smash burgers halal, Philly's, riz crousty et box à partager. Carte, horaires et accès.",
+      de: "Dalton Eat's in Esch-sur-Alzette und Luxemburg-Stadt: Halal Smash Burger, Philly's, Crousty Reis und Sharing-Boxen. Karte, Öffnungszeiten und Anfahrt."
     };
     var m = $('meta[name="description"]'); if (m) m.setAttribute("content", desc[lang]);
     var pg = document.body.getAttribute("data-page");
